@@ -481,7 +481,7 @@ export const CreateSafetyReportParams = zod.object({
 })
 
 export const CreateSafetyReportBody = zod.object({
-  "reason": zod.enum(['wrong_title', 'incorrect_info', 'outdated_info', 'broken_source', 'incorrect_episode', 'other']),
+  "reason": zod.enum(['wrong_title', 'incorrect_info', 'outdated_info', 'broken_source', 'incorrect_episode', 'objectionable_content', 'other']),
   "sourceName": zod.string().nullish(),
   "details": zod.string().nullish()
 })
@@ -1161,7 +1161,8 @@ export const UpdateAdminContributionParams = zod.object({
 })
 
 export const UpdateAdminContributionBody = zod.object({
-  "status": zod.enum(['pending', 'approved', 'rejected', 'flagged'])
+  "status": zod.enum(['pending', 'approved', 'rejected', 'flagged']),
+  "blockContributor": zod.boolean().optional().describe('true stops the contributor from submitting further safety contributions; false lifts an earlier block; omit to leave the block unchanged.')
 })
 
 export const UpdateAdminContributionResponse = zod.object({

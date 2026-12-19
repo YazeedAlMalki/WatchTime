@@ -5,6 +5,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   View,
 } from 'react-native';
@@ -19,9 +20,46 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getGetMeQueryKey, useDeleteMe, useGetMe, useUpdateMe } from '@workspace/api-client-react';
 import { EmptyState, ErrorState, Loading } from '@/components/ui';
 import { useColors } from '@/hooks/useColors';
+import { useHideCommunitySafety } from '@/lib/safety-preferences';
 import colors from '@/constants/colors';
 import { RATING_REGIONS } from '@workspace/rating-regions';
 import { APP_NAME } from "@workspace/app-config";
+
+function CommunityFilterToggle() {
+  const c = useColors();
+  const [hidden, setHidden] = useHideCommunitySafety();
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12,
+        marginTop: 14,
+        padding: 14,
+        borderWidth: 1,
+        borderColor: c.border,
+        backgroundColor: c.card,
+        borderRadius: 12,
+      }}
+    >
+      <View style={{ flex: 1 }}>
+        <Text style={{ color: c.foreground, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+          Hide community safety notes
+        </Text>
+        <Text style={{ color: c.mutedForeground, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
+          Only show safety information from published sources on title pages.
+        </Text>
+      </View>
+      <Switch
+        testID="hide-community-switch"
+        accessibilityLabel="Hide community safety notes"
+        value={hidden}
+        onValueChange={setHidden}
+      />
+    </View>
+  );
+}
 
 function AboutLink() {
   const c = useColors();
@@ -164,6 +202,7 @@ export default function ProfileScreen() {
             Sign in
           </Text>
         </Pressable>
+        <CommunityFilterToggle />
         <AboutLink />
       </View>
     );
@@ -326,6 +365,7 @@ export default function ProfileScreen() {
         </Pressable>
       )}
 
+      <CommunityFilterToggle />
       <AboutLink />
     </ScrollView>
   );

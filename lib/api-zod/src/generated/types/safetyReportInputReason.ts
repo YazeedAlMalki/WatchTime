@@ -15,5 +15,6 @@ export const SafetyReportInputReason = {
   outdated_info: 'outdated_info',
   broken_source: 'broken_source',
   incorrect_episode: 'incorrect_episode',
+  objectionable_content: 'objectionable_content',
   other: 'other',
 } as const;

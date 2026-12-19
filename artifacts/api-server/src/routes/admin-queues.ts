@@ -62,6 +62,21 @@ router.patch("/contributions/:contributionId", async (req, res) => {
         statusBefore: existing.status, statusAfter: row.status,
       },
     });
+    if (parsed.data.blockContributor !== undefined) {
+      // The admin account is never blocked; blocking only affects new submissions.
+      const [target] = await tx.update(usersTable)
+        .set({ contributionsBlockedAt: parsed.data.blockContributor ? new Date() : null })
+        .where(and(eq(usersTable.id, row.userId), eq(usersTable.isAdmin, false)))
+        .returning({ id: usersTable.id });
+      if (target) {
+        await tx.insert(adminAuditLogTable).values({
+          adminId: req.userId!,
+          action: parsed.data.blockContributor ? "block_contributor" : "unblock_contributor",
+          entityType: "contribution", entityId: id,
+          details: { titleId: row.titleId },
+        });
+      }
+    }
     return row;
   });
   if (!updated) return res.status(404).json({ error: "Not found" });

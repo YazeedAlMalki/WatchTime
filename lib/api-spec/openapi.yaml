@@ -1990,13 +1990,18 @@ components:
       required: [status]
       properties:
         status: { type: string, enum: [pending, approved, rejected, flagged] }
+        blockContributor:
+          type: boolean
+          description: >-
+            true stops the contributor from submitting further safety contributions;
+            false lifts an earlier block; omit to leave the block unchanged.
     SafetyReportInput:
       type: object
       required: [reason]
       properties:
         reason:
           type: string
-          enum: [wrong_title, incorrect_info, outdated_info, broken_source, incorrect_episode, other]
+          enum: [wrong_title, incorrect_info, outdated_info, broken_source, incorrect_episode, objectionable_content, other]
         sourceName: { type: ["string", "null"] }
         details: { type: ["string", "null"] }
     SafetyReport:

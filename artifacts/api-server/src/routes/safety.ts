@@ -225,6 +225,14 @@ router.post("/titles/:id/safety/contributions", requireAuth, safetyContributionR
   const [title] = await db.select().from(titlesTable).where(eq(titlesTable.id, titleId));
   if (!title) return res.status(404).json({ error: "Not found" });
 
+  const [contributor] = await db
+    .select({ blockedAt: usersTable.contributionsBlockedAt })
+    .from(usersTable)
+    .where(eq(usersTable.id, req.userId!));
+  if (contributor?.blockedAt) {
+    return res.status(403).json({ error: "Contributions are disabled for this account." });
+  }
+
   // Concurrency protocol: SELECT … FOR SHARE + explicit transaction.
   //
   // The race being closed: without locking, a concurrent DELETE of watch history

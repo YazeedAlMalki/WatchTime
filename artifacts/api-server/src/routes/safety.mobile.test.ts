@@ -59,6 +59,7 @@ vi.mock("../middlewares/rateLimiters", () => ({
   publicStatsRateLimit: (_req: any, _res: any, next: any) => next(),
   importCreateRateLimit: (_req: any, _res: any, next: any) => next(),
   importConfirmRateLimit: (_req: any, _res: any, next: any) => next(),
+  accountDeleteRateLimit: (_req: any, _res: any, next: any) => next(),
 }));
 
 // ─── Silence pino logger ─────────────────────────────────────────────────────

@@ -52,3 +52,17 @@ the first week after launch.
   credited). Wikipedia film posters are non-free "fair use" uploads valid only on
   Wikipedia, so the sync no longer stores them. Films currently have no poster.
   No movie artwork source has been chosen; options are in the final report.
+
+## Community contribution tools (task 7)
+
+Added: an "Offensive or abusive content" report reason and a per-source "Report this
+content" button on community safety cards (mobile); a device-level "Hide community
+safety notes" filter (Profile); and an admin "Reject & block contributor" action that
+stops further submissions (reversible through the API with `blockContributor: false`;
+no web UI to list or lift blocks yet).
+
+Finding: approved contributions are **not yet merged** into a published "WatchTime
+Community" record. Two `safety.mobile.test.ts` tests that cover this already failed in
+the baseline. Until that merge exists, other users never see contributed text, so
+report, filter and block act on a feature that is not yet live. Revisit these tools
+(and the store UGC answers) when the merge is built.
