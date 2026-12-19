@@ -104,3 +104,22 @@ Not verifiable from code — confirm manually:
 ```
 
 → Recommended next: fix the three blocking items above (task 2 covers 2 and part of 1), then re-run ship-check in task 9.
+
+---
+
+## Final check (after all nine tasks) — compared with the baseline above
+
+| Check | Baseline | Final |
+|---|---|---|
+| Typecheck | 2 errors (`catalog-refresh.test.ts` 3332/3349) | **Same 2 errors**, nothing new; `codegen:check` passes |
+| API tests | 23 failed / 517 passed | 23 failed (same 21 `seed-real` + 2 `safety.mobile`) + 3 `admin.safety-sync` Wikidata tests that failed in the full run and **pass when the file is rerun** (known time-sensitive); 522 passed. New: `account.test.ts` (5), `contributor-block.test.ts` (3) |
+| Web tests | 132/132 | **139/139** |
+| Mobile jest | 10 failed / 224 passed (3 suites) | 9 failed / 228 passed — same two suites, plus one baseline test (`watchlist-account-switch-mutations`) that passes intermittently |
+| `pnpm audit --prod` | body-parser / compression / http-proxy-middleware / proxy-addr blocking advisories | Those are fixed. Remaining server-side: zod (<4.6.6, needs a 3→4 major bump) and 6 moderate; the 2 critical + 18 high are all mobile dev tooling (Expo CLI chain) |
+| Secrets | none found | none found in the tree or in git history (`.env.example` only) |
+
+A regression found and fixed on the way: adding the account-deletion rate limiter broke
+`safety.mobile.test.ts` (its module mock lacked the new export). Fixed; the file is back to its two
+baseline failures.
+
+Security verdict (ship-check): **SHIP WITH CONDITIONS** — unchanged conditions, see the final report.
