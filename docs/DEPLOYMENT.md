@@ -82,8 +82,10 @@ mistake, treat it as leaked and rotate it.
   frames from its own domains).
 - **Backups** are the database host's job. Turn them on and do one test restore
   before launch.
-- Poster/backdrop images are static files inside the website image
-  (`artifacts/watchtime/public/posters|backdrops`).
+- Artwork is not part of the website image. TV posters load from TVmaze's image
+  servers; films have no poster until a movie artwork source is chosen.
+- The catalog sync needs outbound access to `api.tvmaze.com` and `en.wikipedia.org`.
+  On Node 22 run it with `NODE_USE_ENV_PROXY=1` behind an HTTP proxy.
 
 ## Decisions only you can make (hosting)
 

@@ -32,7 +32,7 @@ export default function CreditsPage() {
           </li>
           <li>
             <strong>Artwork</strong> — posters and images belong to their respective owners and are shown to identify
-            the title. [Per-source artwork terms to be confirmed before launch.]
+            the title. TV posters are loaded from TVmaze&apos;s image servers, which its API terms allow.
           </li>
         </ul>
         <p>

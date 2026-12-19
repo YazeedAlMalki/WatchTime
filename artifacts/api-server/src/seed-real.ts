@@ -700,7 +700,11 @@ async function ingestShow(item: SourceItem, show: any) {
 
 async function ingestMovie(item: SourceItem, wiki: any) {
   const overview = wiki.extract ?? null;
-  const posterUrl = wiki.originalimage?.source ?? wiki.thumbnail?.source ?? null;
+  // Wikipedia film posters are non-free files uploaded to en.wikipedia.org under
+  // "fair use" for that site's articles only; they may not be reused or hotlinked
+  // here. Store no image until a movie artwork source with suitable terms is chosen
+  // (see docs/OPEN_ITEMS.md). Existing values are preserved by mergeTitle.
+  const posterUrl: string | null = null;
   await db.transaction(async (tx) => {
     const titleId = await findTitle(tx, item, null, item.imdbId!);
     const values = {

@@ -81,8 +81,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Title information and artwork</strong> comes from TVmaze and Wikipedia (see Credits). We fetch
-            catalog data on our servers; no information about you is sent to them. If artwork is loaded straight
-            from a source&apos;s image server, your device contacts that server and it can see your IP address.
+            catalog data on our servers; no information about you is sent to them. TV posters are loaded straight
+            from TVmaze&apos;s image servers, which TVmaze permits, so your device contacts that server and it can
+            see your IP address.
           </li>
         </ul>
         <p>We do not share your data with anyone else except where the law requires it.</p>
