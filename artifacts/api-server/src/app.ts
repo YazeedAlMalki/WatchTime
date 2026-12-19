@@ -14,7 +14,13 @@ import healthRouter from "./routes/health";
 import { logger } from "./lib/logger";
 
 const app: Express = express();
-app.set("trust proxy", 1);
+// Number of reverse proxies in front of the API (load balancer, nginx, ...).
+// Rate limits key on the client IP, so this must match the real topology.
+const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS ?? 1);
+app.set(
+  "trust proxy",
+  Number.isInteger(trustProxyHops) && trustProxyHops >= 0 ? trustProxyHops : 1,
+);
 const standardJson = express.json({ limit: "1mb" });
 const BODY_PARSER_ERROR_TYPES = new Set([
   "charset.unsupported",

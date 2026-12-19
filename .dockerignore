@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/dist
+**/.expo
+**/static-build
+.env
+.env.*
+!.env.example
+reports
+screenshots
+artifacts/watchtime-mobile
+artifacts/mockup-sandbox
