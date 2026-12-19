@@ -49,7 +49,9 @@ Dockerfiles run were executed by hand in a clean copy and succeeded. Do one
 ### Mobile apps (build time, public)
 
 `EXPO_PUBLIC_DOMAIN` (API host, no `https://`), `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`,
-optional `EXPO_PUBLIC_CLERK_PROXY_URL`.
+optional `EXPO_PUBLIC_CLERK_PROXY_URL`, optional `EXPO_PUBLIC_WEB_URL` (website
+base URL used for the in-app Privacy/Terms/Support links; defaults to
+`https://$EXPO_PUBLIC_DOMAIN`, so set it if the website is on a different host).
 
 No key, token or password is stored in the code. If one is ever committed by
 mistake, treat it as leaked and rotate it.

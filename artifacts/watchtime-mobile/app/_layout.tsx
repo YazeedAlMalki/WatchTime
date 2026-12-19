@@ -194,6 +194,7 @@ function RootLayoutNav({ authAvailable = true }: { authAvailable?: boolean }) {
     >
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="title/[id]" />
+      <Stack.Screen name="about" />
       {authAvailable ? (
         <Stack.Screen name="(auth)/sign-in" options={{ presentation: 'modal' }} />
       ) : null}

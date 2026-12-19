@@ -1352,6 +1352,13 @@ export default function TitleDetailScreen() {
           ) : null}
         </>
       ) : null}
+
+      <Text
+        testID="title-credit"
+        style={{ color: c.mutedForeground, fontSize: 11, lineHeight: 16, fontFamily: 'Inter_400Regular', textAlign: 'center', marginTop: 24 }}
+      >
+        Title information from TVmaze and Wikipedia (CC BY-SA 4.0). See About &amp; legal in Profile for credits.
+      </Text>
     </ScrollView>
   );
 }

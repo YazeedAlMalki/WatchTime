@@ -23,6 +23,32 @@ import colors from '@/constants/colors';
 import { RATING_REGIONS } from '@workspace/rating-regions';
 import { APP_NAME } from "@workspace/app-config";
 
+function AboutLink() {
+  const c = useColors();
+  const router = useRouter();
+  return (
+    <Pressable
+      testID="about-link"
+      accessibilityRole="button"
+      onPress={() => router.push('/about')}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
+        marginTop: 14,
+        paddingVertical: 12,
+        opacity: pressed ? 0.6 : 1,
+      })}
+    >
+      <Feather name="info" size={15} color={c.mutedForeground} />
+      <Text style={{ color: c.mutedForeground, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+        About, credits &amp; legal
+      </Text>
+    </Pressable>
+  );
+}
+
 function Stat({ label, value }: { label: string; value: string | number }) {
   const c = useColors();
   return (
@@ -138,6 +164,7 @@ export default function ProfileScreen() {
             Sign in
           </Text>
         </Pressable>
+        <AboutLink />
       </View>
     );
   }
@@ -298,6 +325,8 @@ export default function ProfileScreen() {
           </Text>
         </Pressable>
       )}
+
+      <AboutLink />
     </ScrollView>
   );
 }

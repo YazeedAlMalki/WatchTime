@@ -365,6 +365,19 @@ function ClerkSignUpScreen() {
           </Link>
         </View>
 
+        <Text style={{ color: c.mutedForeground, fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', marginTop: 16, lineHeight: 18 }}>
+          By creating an account you agree to the Terms of Use and Privacy Policy, available under{' '}
+          <Text
+            testID="sign-up-legal-link"
+            accessibilityRole="link"
+            style={{ color: c.primary, fontFamily: 'Inter_600SemiBold' }}
+            onPress={() => router.push('/about')}
+          >
+            About &amp; legal
+          </Text>
+          .
+        </Text>
+
         <View nativeID="clerk-captcha" />
       </KeyboardAwareScrollViewCompat>
     </View>

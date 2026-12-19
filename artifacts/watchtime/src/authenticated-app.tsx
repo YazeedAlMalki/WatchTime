@@ -12,6 +12,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import LandingPage from "@/pages/landing";
 import { isDevelopmentAuthEnabled } from "@workspace/dev-auth";
 import { APP_NAME } from "@workspace/app-config";
+import { LegalLinks } from "@/pages/legal/legal-layout";
 
 const HomePage = lazy(() => import("@/pages/home"));
 const BrowsePage = lazy(() => import("@/pages/browse"));
@@ -26,6 +27,10 @@ const ImportDataPage = lazy(() => import("@/pages/import-data"));
 const FeedbackPage = lazy(() => import("@/pages/feedback"));
 const AdminPage = lazy(() => import("@/pages/admin"));
 const NotFound = lazy(() => import("@/pages/not-found"));
+const PrivacyPage = lazy(() => import("@/pages/legal/privacy"));
+const TermsPage = lazy(() => import("@/pages/legal/terms"));
+const SupportPage = lazy(() => import("@/pages/legal/support"));
+const CreditsPage = lazy(() => import("@/pages/legal/credits"));
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -184,11 +189,18 @@ function Router() {
               <Route path="/import-data" component={ImportDataPage} />
               <Route path="/feedback" component={FeedbackPage} />
               <Route path="/admin" component={AdminPage} />
+              <Route path="/privacy" component={PrivacyPage} />
+              <Route path="/terms" component={TermsPage} />
+              <Route path="/support" component={SupportPage} />
+              <Route path="/credits" component={CreditsPage} />
               <Route component={NotFound} />
             </Switch>
           </Suspense>
         </RoutedErrorBoundary>
       </main>
+      <footer className="border-t border-border py-6 text-sm">
+        <LegalLinks />
+      </footer>
     </div>
   );
 }

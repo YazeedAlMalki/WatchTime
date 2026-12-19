@@ -5,6 +5,7 @@ import { PosterCard } from "@/components/ui/poster-card";
 import { Button } from "@/components/ui/button";
 import { Popcorn, ShieldCheck, TrendingUp, Search, Check } from "lucide-react";
 import { APP_NAME } from "@workspace/app-config";
+import { LegalLinks } from "@/pages/legal/legal-layout";
 
 export default function LandingPage() {
   const { data: trendingTitles, isLoading } = useGetTrendingTitles({ limit: 10 });
@@ -143,6 +144,7 @@ export default function LandingPage() {
           <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} {APP_NAME}. Built for viewers.
           </p>
+          <LegalLinks className="text-sm" />
         </div>
       </footer>
     </div>

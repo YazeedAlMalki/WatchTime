@@ -674,6 +674,11 @@ export default function TitleDetailPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <p className="container mx-auto px-4 sm:px-8 pb-8 text-xs leading-5 text-muted-foreground">
+        Title information from <a className="underline" href="https://www.tvmaze.com" target="_blank" rel="noopener noreferrer">TVmaze</a> and{" "}
+        <a className="underline" href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0). <Link href="/credits" className="underline">Credits &amp; licences</Link>
+      </p>
     </div>
   );
 }
