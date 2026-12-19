@@ -8,7 +8,7 @@ declare global {
   }
 }
 
-/** Replit injects Umami only in published builds. Analytics is always best-effort. */
+/** Sends events to an Umami tracker only if the host page loads one. Analytics is always best-effort. */
 export function trackEvent(name: string, data?: AnalyticsData): void {
   if (typeof window === "undefined") return;
 

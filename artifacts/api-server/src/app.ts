@@ -49,16 +49,15 @@ app.use(
   }),
 );
 
-// Allow the Expo mobile app (dev preview runs on a separate expo.* origin;
-// native apps send no Origin header and pass through unaffected).
+// Browser origins allowed to call the API cross-origin, from the
+// CORS_ALLOWED_ORIGINS env var (comma-separated, full origins such as
+// "https://app.example.com"). Native mobile apps send no Origin header and are
+// unaffected. When the website and API share one origin nothing needs listing.
 const allowedOrigins = new Set(
-  [
-    process.env.REPLIT_EXPO_DEV_DOMAIN,
-    process.env.REPLIT_DEV_DOMAIN,
-    ...(process.env.REPLIT_DOMAINS?.split(",") ?? []),
-  ]
-    .filter((d): d is string => Boolean(d))
-    .map((d) => `https://${d.trim()}`),
+  (process.env.CORS_ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
 );
 
 app.use(

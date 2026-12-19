@@ -66,16 +66,7 @@ export function ExpoPreviewReadiness() {
     }
   };
 
-  const cliSessionState =
-    process.env.EXPO_PUBLIC_REPLIT_EXPO_CLI_SESSION_STATE;
   const expoGoReady = Platform.OS !== 'web';
-  const cliReady = cliSessionState === 'ready';
-  const cliStateLabel =
-    cliSessionState === 'ready'
-      ? 'Ready — Replit managed sign-in succeeded'
-      : cliSessionState === 'blocked'
-        ? 'Not ready — Replit managed sign-in failed'
-        : 'Unavailable — no managed session was reported';
 
   return (
     <View
@@ -100,21 +91,6 @@ export function ExpoPreviewReadiness() {
             ? 'Ready — WatchTime is open in Expo Go on this phone'
             : 'Not confirmed — web preview does not verify phone sign-in'}
         </Text>
-        <Text
-          testID="expo-cli-session-status"
-          style={[styles.status, { color: c.foreground }]}
-        >
-          Expo CLI: {cliStateLabel}
-        </Text>
-        {!cliReady ? (
-          <Text style={[styles.help, { color: c.mutedForeground }]}>
-            This is a Replit sign-in blocker, not a WatchTime app failure. Refresh
-            the Replit workspace, restart the mobile preview, and follow any
-            managed sign-in steps shown in Preview on your phone. If those steps
-            are missing, the managed session is unavailable. Never enter your
-            Replit password in Expo Go.
-          </Text>
-        ) : null}
         {Platform.OS !== 'web' ? (
           <View>
             <View style={styles.fontControls}>
