@@ -8,6 +8,7 @@ import { Tabs } from 'expo-router';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { SymbolView } from 'expo-symbols';
 import { useAppAuth } from '@/lib/app-auth';
+import { APP_NAME } from "@workspace/app-config";
 
 // iOS 26 native tabs with liquid glass; system-level appearance.
 function NativeTabLayout({ publicOnly }: { publicOnly: boolean }) {
@@ -62,7 +63,7 @@ function Brand() {
         <Feather name="play" size={14} color={colors.primaryForeground} />
       </View>
       <Text style={{ color: colors.foreground, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
-        WatchTime
+        {APP_NAME}
       </Text>
     </View>
   );

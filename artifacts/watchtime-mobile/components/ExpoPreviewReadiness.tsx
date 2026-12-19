@@ -9,6 +9,7 @@ import {
   readDevFallbackFonts,
   setDevFallbackFonts,
 } from '@/lib/dev-splash-failure';
+import { APP_NAME } from "@workspace/app-config";
 
 export function ExpoPreviewReadiness() {
   const c = useColors();
@@ -88,7 +89,7 @@ export function ExpoPreviewReadiness() {
         <Text style={[styles.status, { color: c.foreground }]}>
           Expo Go:{' '}
           {expoGoReady
-            ? 'Ready — WatchTime is open in Expo Go on this phone'
+            ? `Ready — ${APP_NAME} is open in Expo Go on this phone`
             : 'Not confirmed — web preview does not verify phone sign-in'}
         </Text>
         {Platform.OS !== 'web' ? (

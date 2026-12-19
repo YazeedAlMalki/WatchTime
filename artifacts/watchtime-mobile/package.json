@@ -29,6 +29,7 @@
     "@types/react-dom": "~19.2.3",
     "@ungap/structured-clone": "^1.3.0",
     "@workspace/api-client-react": "workspace:*",
+    "@workspace/app-config": "workspace:*",
     "@workspace/dev-auth": "workspace:*",
     "@workspace/rating-regions": "workspace:*",
     "babel-plugin-react-compiler": "^19.0.0-beta-e993439-20250117",

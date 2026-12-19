@@ -53,6 +53,7 @@ import { Show } from "@clerk/react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/analytics";
+import { APP_NAME } from "@workspace/app-config";
 
 const SEVERITY_OPTIONS = ["none", "mild", "moderate", "severe"] as const;
 const REPORT_REASONS = [
@@ -458,7 +459,7 @@ export default function TitleDetailPage() {
                               </div>
                               {item.isAdminCorrected && (
                                 <p className="text-xs text-muted-foreground">
-                                  Classification corrected by WatchTime: {item.providerCategory ?? "(missing provider category)"} → {item.category}
+                                  Classification corrected by {APP_NAME}: {item.providerCategory ?? "(missing provider category)"} → {item.category}
                                 </p>
                               )}
                               {item.description && <p className="text-xs text-muted-foreground">{item.description}</p>}

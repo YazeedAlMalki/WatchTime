@@ -31,6 +31,7 @@ import {
 } from '@/lib/app-auth';
 import { ExpoPreviewReadiness } from '@/components/ExpoPreviewReadiness';
 import { markStartup, reportStartupFailure } from '@/lib/startup-metrics';
+import { APP_NAME } from "@workspace/app-config";
 
 const domain = process.env.EXPO_PUBLIC_DOMAIN;
 if (domain) setBaseUrl(`https://${domain}`);
@@ -245,7 +246,7 @@ function AuthProviderFailureNotice({ onRetry }: { onRetry: () => void }) {
           { color: colors.dark.mutedForeground },
         ]}
       >
-        WatchTime couldn&apos;t start its sign-in service. You can still browse
+        {APP_NAME} couldn&apos;t start its sign-in service. You can still browse
         public shows. Check your connection and retry sign-in setup.
       </Text>
       <Pressable

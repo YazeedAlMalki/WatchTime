@@ -11,6 +11,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import LandingPage from "@/pages/landing";
 import { isDevelopmentAuthEnabled } from "@workspace/dev-auth";
+import { APP_NAME } from "@workspace/app-config";
 
 const HomePage = lazy(() => import("@/pages/home"));
 const BrowsePage = lazy(() => import("@/pages/browse"));
@@ -206,7 +207,7 @@ export default function AuthenticatedApp() {
           localization={{
             signIn: {
               start: {
-                title: "Welcome to WatchTime",
+                title: `Welcome to ${APP_NAME}`,
                 subtitle: "Sign in to track your shows",
               },
             },

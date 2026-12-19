@@ -1,9 +1,10 @@
 import { useCallback } from "react";
 import { useStore } from "./store";
+import { APP_NAME } from "@workspace/app-config";
 
 const en = {
   "title": "Discover by Mood",
-  "subtitle": "Tell WatchTime how you want the night to feel, what you want to avoid, and how much time you have.",
+  "subtitle": "Tell {appName} how you want the night to feel, what you want to avoid, and how much time you have.",
   "demoShort": "Demo data: films, content levels and availability are invented and unverified.",
   "storage.unavailable": "Browser storage is unavailable. Your Discover by Mood changes will not persist after you close this page.",
   "demoBanner": "All films, content levels, ratings and provider availability here are unverified demo data. They are not factual safety information or streaming claims. Check a real source before you press play.",
@@ -95,7 +96,7 @@ const en = {
   "view": "Details",
   "save": "Save for later", "saved": "Saved", "dismiss": "Not for me", "watched": "Watched", "unwatch": "Mark unwatched",
   "r.mood": "{label}: film {film}, your target {target}.",
-  "r.noMood": "No mood sliders are active, so picks follow your selected sort and WatchTime preferences.",
+  "r.noMood": "No mood sliders are active, so picks follow your selected sort and {appName} preferences.",
   "r.runtime": "{n} min fits your {max} min limit.",
   "r.family": "Rated {age}, within your family-night limit.",
   "r.content": "{label} is {level}, within your limit of {max}.",
@@ -162,7 +163,7 @@ const en = {
   "header.start": "What do you feel like watching?",
   "header.tune": "Fine-tune your preferences",
   "how": "How does this work?",
-  "how.body": "WatchTime first removes films that do not meet your limits, such as runtime, availability and content boundaries. It then ranks what remains by how closely each film's mood profile matches yours.",
+  "how.body": "{appName} first removes films that do not meet your limits, such as runtime, availability and content boundaries. It then ranks what remains by how closely each film's mood profile matches yours.",
   "preset.confirm": "“{name}” selected. You can refine this before viewing results.",
   "preset.find": "Find my movie",
   "preset.tune": "Fine-tune preferences",
@@ -287,14 +288,14 @@ const en = {
   "ideas.saved.custom": "Saved from your custom mood filters · {date}",
   "ideas.recent": "Last opened {date}",
   "ideas.clear.confirm": "Clear saved picks, watch status, ratings, filters and discovery history for this account or device?",
-  "results.general": "Ranked by your selected limits and WatchTime history.",
+  "results.general": "Ranked by your selected limits and {appName} history.",
 } as const;
 
 type Key = keyof typeof en;
 
 const ar: Record<Key, string> = {
   "title": "اكتشف حسب المزاج",
-  "subtitle": "أخبر WatchTime كيف تريد أن تكون ليلتك. حدودك تُطبَّق أولاً، والمزاج يرتّب ما تبقّى فقط.",
+  "subtitle": "أخبر {appName} كيف تريد أن تكون ليلتك. حدودك تُطبَّق أولاً، والمزاج يرتّب ما تبقّى فقط.",
   "demoShort": "بيانات تجريبية: الأفلام ومستويات المحتوى والتوفر مختلقة وغير موثّقة.",
   "storage.unavailable": "تخزين المتصفح غير متاح. لن تُحفظ تغييرات اكتشف حسب المزاج بعد إغلاق هذه الصفحة.",
   "demoBanner": "كل الأفلام ومستويات المحتوى والتقييمات وتوفر المنصات هنا بيانات تجريبية غير موثّقة. ليست معلومات سلامة حقيقية ولا ادعاءات بثّ. تحقق من مصدر حقيقي قبل المشاهدة.",
@@ -386,7 +387,7 @@ const ar: Record<Key, string> = {
   "view": "التفاصيل",
   "save": "حفظ لوقت لاحق", "saved": "محفوظ", "dismiss": "ليس لي", "watched": "شاهدته", "unwatch": "إلغاء المشاهدة",
   "r.mood": "{label}: الفيلم {film}، وهدفك {target}.",
-  "r.noMood": "لا منزلقات مزاج مفعّلة، لذا تتبع الاختيارات الترتيب وتفضيلات WatchTime المحددة.",
+  "r.noMood": "لا منزلقات مزاج مفعّلة، لذا تتبع الاختيارات الترتيب وتفضيلات {appName} المحددة.",
   "r.runtime": "{n} دقيقة ضمن حدك {max} دقيقة.",
   "r.family": "مصنّف {age} ضمن حد الليلة العائلية.",
   "r.content": "{label}: {level}، ضمن حدك {max}.",
@@ -453,7 +454,7 @@ const ar: Record<Key, string> = {
   "header.start": "ما الفيلم الذي يناسب مزاجك؟",
   "header.tune": "اضبط تفضيلاتك",
   "how": "كيف يعمل هذا؟",
-  "how.body": "يستبعد WatchTime أولاً الأفلام التي لا تحقق حدودك، مثل المدة والتوفر وحدود المحتوى. ثم يرتّب ما تبقى بحسب مدى توافق أجواء كل فيلم مع مزاجك.",
+  "how.body": "يستبعد {appName} أولاً الأفلام التي لا تحقق حدودك، مثل المدة والتوفر وحدود المحتوى. ثم يرتّب ما تبقى بحسب مدى توافق أجواء كل فيلم مع مزاجك.",
   "preset.confirm": "تم اختيار «{name}». يمكنك تعديل التفضيلات قبل عرض النتائج.",
   "preset.find": "اعثر لي على فيلم",
   "preset.tune": "ضبط التفضيلات",
@@ -578,7 +579,7 @@ const ar: Record<Key, string> = {
   "ideas.saved.custom": "حُفظ من فلاتر مزاجك المخصصة · {date}",
   "ideas.recent": "آخر فتح: {date}",
   "ideas.clear.confirm": "هل تريد مسح الاختيارات المحفوظة وحالة المشاهدة والتقييمات والفلاتر وسجل الاكتشاف لهذا الحساب أو الجهاز؟",
-  "results.general": "مرتبة بحسب حدودك المحددة وسجل WatchTime.",
+  "results.general": "مرتبة بحسب حدودك المحددة وسجل {appName}.",
 };
 
 const dicts = { en, ar } as const;
@@ -588,6 +589,7 @@ export const moodTranslations = dicts;
 function translate(lang: "en" | "ar", key: string, params?: Record<string, string | number>) {
   const d = dicts[lang] as Record<string, string>;
   let value = d[key] ?? (en as Record<string, string>)[key] ?? key;
+  value = value.split("{appName}").join(APP_NAME);
   if (params) {
     for (const [name, replacement] of Object.entries(params)) {
       value = value.split(`{${name}}`).join(String(replacement));

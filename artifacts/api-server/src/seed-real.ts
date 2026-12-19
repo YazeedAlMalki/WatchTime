@@ -35,6 +35,7 @@ import {
 } from "@workspace/db";
 import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
+import { APP_NAME, APP_WEBSITE_URL } from "@workspace/app-config";
 
 export type CatalogType = "movie" | "tv" | "anime" | "documentary";
 export type AliasSource = {
@@ -70,7 +71,7 @@ export type SourceItem = {
   wikiPage?: string;
 };
 
-const UA = "WatchTime/1.0 (real catalog synchronizer; https://watchtime.example)";
+const UA = `${APP_NAME}/1.0 (real catalog synchronizer; ${APP_WEBSITE_URL})`;
 const RETRIES = 3;
 // Catalog writes compete with title reads on the same database. Keep one
 // writer at a time so a refresh cannot starve the API while it is running.

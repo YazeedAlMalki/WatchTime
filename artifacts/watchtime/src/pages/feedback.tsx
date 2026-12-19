@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ChartBar, Send } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/analytics";
+import { APP_NAME } from "@workspace/app-config";
 
 const feedbackSchema = z.object({
   category: z.enum(["bug", "feature", "general"]),
@@ -42,7 +43,7 @@ export default function FeedbackPage() {
           });
           toast({
             title: "Feedback sent",
-            description: "Thank you for helping us improve WatchTime!",
+            description: `Thank you for helping us improve ${APP_NAME}!`,
           });
           form.reset();
         },

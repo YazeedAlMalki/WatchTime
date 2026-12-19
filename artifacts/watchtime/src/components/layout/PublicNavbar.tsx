@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Menu, Popcorn, Search, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { APP_NAME } from "@workspace/app-config";
 
 export function PublicNavbar() {
   const menuRef = useRef<HTMLDialogElement>(null);
@@ -21,11 +22,11 @@ export function PublicNavbar() {
     <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container public-navbar-content mx-auto flex h-16 items-center justify-between px-2 sm:px-8">
         <div className="flex items-center gap-6">
-          <Link href="/" aria-label="WatchTime" className="group flex items-center gap-[8px]">
+          <Link href="/" aria-label={APP_NAME} className="group flex items-center gap-[8px]">
             <div className="rounded-lg bg-primary p-[6px] text-primary-foreground transition-transform duration-200 group-hover:scale-105">
               <Popcorn className="h-[20px] w-[20px]" />
             </div>
-            <span className="public-navbar-brand-label font-display text-xl font-bold tracking-tight text-foreground">WatchTime</span>
+            <span className="public-navbar-brand-label font-display text-xl font-bold tracking-tight text-foreground">{APP_NAME}</span>
           </Link>
           <div className="public-navbar-desktop-links hidden items-center gap-1 xl:flex">
             <Link href="/browse" className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground">

@@ -108,6 +108,7 @@ import {
 } from "lucide-react";
 
 import { useToast } from "@/hooks/use-toast";
+import { APP_NAME } from "@workspace/app-config";
 
 const ALIAS_REFRESH_RECOVERY_TIMEOUT_MS = 30_000;
 const MODERATION_QUEUE_PAGE_SIZE = 50;
@@ -307,7 +308,7 @@ export default function AdminPage() {
             Admin Portal
           </h1>
           <p className="text-muted-foreground font-medium">
-            WatchTime Management Console
+            {APP_NAME} Management Console
           </p>
         </div>
       </header>

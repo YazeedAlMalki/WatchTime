@@ -29,6 +29,7 @@ import {
 import { MarkEpisodeWatchedBody, UpdateMeBody } from "@workspace/api-zod";
 import { requireAuth } from "../middlewares/auth";
 import { toTitleJson, toEpisodeJson } from "../lib/serialize";
+import { APP_NAME } from "@workspace/app-config";
 
 const router: IRouter = Router();
 
@@ -511,7 +512,7 @@ router.get("/me/recommendations", requireAuth, async (req, res) => {
       .orderBy(desc(titlesTable.popularity))
       .limit(8);
     groups.push({
-      reason: "Popular on WatchTime",
+      reason: `Popular on ${APP_NAME}`,
       titles: popular.map((t) => toTitleJson(t)),
     });
   }

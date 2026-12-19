@@ -49,6 +49,7 @@
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser-playwright": "4.1.11",
     "@workspace/api-client-react": "workspace:*",
+    "@workspace/app-config": "workspace:*",
     "@workspace/dev-auth": "workspace:*",
     "@workspace/rating-regions": "workspace:*",
     "class-variance-authority": "catalog:",

@@ -18,6 +18,7 @@ import { isDevelopmentAuthEnabled } from '@workspace/dev-auth';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { useColors } from '@/hooks/useColors';
 import colors from '@/constants/colors';
+import { APP_NAME } from "@workspace/app-config";
 
 const isDevelopmentBuild = isDevelopmentAuthEnabled(
   __DEV__ ? 'development' : 'production',
@@ -240,7 +241,7 @@ function ClerkSignInScreen() {
 
         <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 24 }}>
           <Text style={{ color: c.mutedForeground, fontFamily: 'Inter_400Regular' }}>
-            New to WatchTime?{' '}
+            New to {APP_NAME}?{' '}
           </Text>
           <Link href={returnTo ? { pathname: '/(auth)/sign-up', params: { returnTo } } : '/(auth)/sign-up'}>
             <Text style={{ color: c.primary, fontFamily: 'Inter_600SemiBold' }}>Sign up</Text>

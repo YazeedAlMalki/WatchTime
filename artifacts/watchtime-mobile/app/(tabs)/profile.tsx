@@ -21,6 +21,7 @@ import { EmptyState, ErrorState, Loading } from '@/components/ui';
 import { useColors } from '@/hooks/useColors';
 import colors from '@/constants/colors';
 import { RATING_REGIONS } from '@workspace/rating-regions';
+import { APP_NAME } from "@workspace/app-config";
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   const c = useColors();
@@ -70,7 +71,7 @@ export default function ProfileScreen() {
         <EmptyState
           icon="user"
           title="You're not signed in"
-          subtitle="Sign in with your WatchTime account — the same one you use on the web."
+          subtitle={`Sign in with your ${APP_NAME} account — the same one you use on the web.`}
         />
         <Pressable
           testID="profile-sign-in"
@@ -132,7 +133,7 @@ export default function ProfileScreen() {
           </Text>
         </View>
         <Text style={{ color: c.foreground, fontSize: 20, fontFamily: 'Inter_700Bold', marginTop: 12 }}>
-          {profile?.name ?? 'WatchTime user'}
+          {profile?.name ?? `${APP_NAME} user`}
         </Text>
         <Text style={{ color: c.mutedForeground, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
           {profile?.email}

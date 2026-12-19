@@ -50,6 +50,7 @@ import {
   kindLabel,
   matchName,
 } from "@/components/imports/import-utils";
+import { APP_NAME } from "@workspace/app-config";
 
 const importPreviewKeyPrefix = getGetImportQueryKey(0)[0].slice(0, -1);
 
@@ -370,7 +371,7 @@ export default function ImportDataPage() {
             <div className="rounded-full bg-emerald-500/15 p-4 text-emerald-300"><CheckCircle2 className="h-10 w-10" /></div>
             <div className="flex-1">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">Import complete</p>
-              <h2 className="mt-2 text-3xl font-bold">Your selected history is now in WatchTime.</h2>
+              <h2 className="mt-2 text-3xl font-bold">Your selected history is now in {APP_NAME}.</h2>
               <p className="mt-2 text-muted-foreground">{completionCounts.applied} record{completionCounts.applied === 1 ? "" : "s"} added from {activeJob.fileName}. Existing activity was left untouched.</p>
             </div>
           </div>
@@ -499,7 +500,7 @@ export default function ImportDataPage() {
                             </Button>
                           ) : (
                             <p className="rounded-xl bg-secondary/40 p-3 text-sm text-muted-foreground">
-                              {item.classification === "duplicate" ? "Already in your WatchTime data." : "This row will remain skipped."}
+                              {item.classification === "duplicate" ? `Already in your ${APP_NAME} data.` : "This row will remain skipped."}
                             </p>
                           )}
                         </div>
@@ -514,7 +515,7 @@ export default function ImportDataPage() {
           <section className="sticky bottom-4 z-20 rounded-2xl border border-primary/30 bg-card/95 p-4 shadow-xl backdrop-blur sm:flex sm:items-center sm:justify-between sm:px-6">
             <div>
               <p className="font-display text-lg font-bold">{selectedCount} selected record{selectedCount === 1 ? "" : "s"} ready to add</p>
-              <p className="text-sm text-muted-foreground">This only adds data. Existing WatchTime records are never removed or overwritten.</p>
+              <p className="text-sm text-muted-foreground">This only adds data. Existing {APP_NAME} records are never removed or overwritten.</p>
             </div>
             <div className="mt-4 flex gap-3 sm:mt-0">
               <Button variant="outline" className="rounded-full" onClick={() => void downloadReport()} disabled={downloadingReport}>

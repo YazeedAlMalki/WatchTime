@@ -2,6 +2,7 @@ import React from "react";
 import { useGetPublicStats } from "@workspace/api-client-react";
 import { PosterCard } from "@/components/ui/poster-card";
 import { BarChart3, Users, Play, ShieldAlert, Film, Tv } from "lucide-react";
+import { APP_NAME } from "@workspace/app-config";
 
 export default function StatsPage() {
   const { data: stats, isLoading } = useGetPublicStats();
@@ -22,7 +23,7 @@ export default function StatsPage() {
   return (
     <div className="container mx-auto px-4 sm:px-8 py-12 flex flex-col gap-16 min-h-screen">
       <header className="text-center max-w-2xl mx-auto">
-        <h1 className="text-4xl font-display font-bold text-foreground mb-4">WatchTime Stats</h1>
+        <h1 className="text-4xl font-display font-bold text-foreground mb-4">{APP_NAME} Stats</h1>
         <p className="text-lg text-muted-foreground">The community's watching habits at a glance.</p>
       </header>
 

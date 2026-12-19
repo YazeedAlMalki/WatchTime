@@ -8,6 +8,7 @@ import { Link } from "wouter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { RATING_REGIONS, type RatingRegion } from "@workspace/rating-regions";
+import { APP_NAME } from "@workspace/app-config";
 
 export default function ProfilePage() {
   const { data: me, isLoading } = useGetMe();
@@ -31,7 +32,7 @@ export default function ProfilePage() {
             {me.name ? me.name.charAt(0).toUpperCase() : me.email.charAt(0).toUpperCase()}
           </div>
           <div className="flex flex-col gap-1">
-            <h1 className="text-3xl font-display font-bold text-foreground">{me.name || "WatchTime User"}</h1>
+            <h1 className="text-3xl font-display font-bold text-foreground">{me.name || `${APP_NAME} User`}</h1>
             <div className="flex items-center gap-2 text-muted-foreground font-medium text-sm">
               <Mail className="w-4 h-4" /> {me.email}
             </div>
