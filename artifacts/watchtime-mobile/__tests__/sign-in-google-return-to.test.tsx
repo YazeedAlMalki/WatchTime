@@ -41,6 +41,7 @@ jest.mock('react-native-safe-area-context', () => ({
 
 jest.mock('@expo/vector-icons', () => ({
   Feather: () => null,
+  Ionicons: () => null,
 }));
 
 jest.mock('@/components/KeyboardAwareScrollViewCompat', () => ({
