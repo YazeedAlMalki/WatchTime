@@ -84,3 +84,14 @@ export const importConfirmRateLimit = rateLimit({
   store: new DrizzleRateLimitStore("import_confirm"),
   message: { error: "Too many import confirmations. Please wait before trying again." },
 });
+
+/** Account deletion is irreversible and calls Clerk; a few attempts per hour is plenty. */
+export const accountDeleteRateLimit = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  keyGenerator: userOrIpKey,
+  store: new DrizzleRateLimitStore("account_delete"),
+  message: { error: "Too many account deletion attempts. Please wait before trying again." },
+});

@@ -223,6 +223,21 @@ export interface UserPreferences {
   preferredRatingRegion: RatingRegion;
 }
 
+/**
+ * Must be the literal string DELETE.
+ */
+export type DeleteAccountInputConfirm = typeof DeleteAccountInputConfirm[keyof typeof DeleteAccountInputConfirm];
+
+
+export const DeleteAccountInputConfirm = {
+  DELETE: 'DELETE',
+} as const;
+
+export interface DeleteAccountInput {
+  /** Must be the literal string DELETE. */
+  confirm: DeleteAccountInputConfirm;
+}
+
 export interface UserPreferencesUpdate {
   preferredRatingRegion: RatingRegion;
 }

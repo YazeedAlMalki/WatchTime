@@ -71,6 +71,19 @@ export const UpdateMeResponse = zod.object({
 
 
 /**
+ * Deletes the user's watchlist, watch history, imports, mood-discovery state, safety contributions, reports and feedback, then the sign-in account itself. Not reversible. The administrator account cannot be deleted here.
+ * @summary Permanently delete the current account and all of its data
+ */
+export const DeleteMeBody = zod.object({
+  "confirm": zod.enum(['DELETE']).describe('Must be the literal string DELETE.')
+})
+
+export const DeleteMeResponse = zod.object({
+  "ok": zod.boolean()
+})
+
+
+/**
  * @summary Current user's saved mood discovery state
  */
 export const getMyMoodDiscoveryStateResponseStateSavedItemMax = 120;

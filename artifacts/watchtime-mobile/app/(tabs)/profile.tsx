@@ -16,7 +16,7 @@ import {
 } from '@/lib/app-auth';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { getGetMeQueryKey, useGetMe, useUpdateMe } from '@workspace/api-client-react';
+import { getGetMeQueryKey, useDeleteMe, useGetMe, useUpdateMe } from '@workspace/api-client-react';
 import { EmptyState, ErrorState, Loading } from '@/components/ui';
 import { useColors } from '@/hooks/useColors';
 import colors from '@/constants/colors';
@@ -64,6 +64,47 @@ export default function ProfileScreen() {
       onError: () => Alert.alert('Could not save rating region', 'Please try again.'),
     },
   });
+
+  const deleteMe = useDeleteMe();
+
+  const performDelete = () => {
+    deleteMe.mutate(
+      { data: { confirm: 'DELETE' } },
+      {
+        onSuccess: async () => {
+          try {
+            if (isDemoSignedIn) await clearDemo();
+            if (clerkSignedIn) await signOut();
+          } catch {
+            // The sign-in account no longer exists; clearing local state is enough.
+          }
+          queryClient.clear();
+        },
+        onError: (error: unknown) => {
+          const status = (error as { status?: number })?.status;
+          Alert.alert(
+            status === 502 ? 'Almost done' : 'Could not delete your account',
+            status === 502
+              ? 'Your data was deleted, but removing your sign-in account did not finish. Please try Delete account again.'
+              : status === 409
+                ? 'The administrator account cannot be deleted from the app.'
+                : 'Please try again in a moment.',
+          );
+        },
+      },
+    );
+  };
+
+  const confirmDelete = () => {
+    Alert.alert(
+      'Delete your account?',
+      'This permanently deletes your account, watchlist, watch history, imports, preferences, safety contributions, reports and feedback. It cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete account', style: 'destructive', onPress: performDelete },
+      ],
+    );
+  };
 
   if (!isSignedIn) {
     return (
@@ -225,6 +266,38 @@ export default function ProfileScreen() {
           Sign out
         </Text>
       </Pressable>
+
+      {profile?.isAdmin ? (
+        <Text style={{ color: c.mutedForeground, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 20, lineHeight: 18 }}>
+          The administrator account cannot be deleted from the app.
+        </Text>
+      ) : (
+        <Pressable
+          testID="delete-account-button"
+          accessibilityRole="button"
+          disabled={deleteMe.isPending}
+          onPress={confirmDelete}
+          style={({ pressed }) => [
+            {
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 8,
+              marginTop: 14,
+              paddingVertical: 14,
+              borderRadius: colors.radius,
+              borderWidth: 1,
+              borderColor: c.destructive,
+              opacity: pressed || deleteMe.isPending ? 0.6 : 1,
+            },
+          ]}
+        >
+          <Feather name="trash-2" size={16} color={c.destructive} />
+          <Text style={{ color: c.destructive, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+            {deleteMe.isPending ? 'Deleting…' : 'Delete account'}
+          </Text>
+        </Pressable>
+      )}
     </ScrollView>
   );
 }

@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { RATING_REGIONS, type RatingRegion } from "@workspace/rating-regions";
 import { APP_NAME } from "@workspace/app-config";
+import { DeleteAccountSection } from "@/components/profile/delete-account";
 
 export default function ProfilePage() {
   const { data: me, isLoading } = useGetMe();
@@ -141,6 +142,8 @@ export default function ProfilePage() {
           </Link>
         </section>
       )}
+
+      <DeleteAccountSection isAdmin={me.isAdmin} />
     </div>
   );
 }

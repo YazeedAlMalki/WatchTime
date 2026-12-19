@@ -116,6 +116,37 @@ paths:
           description: Invalid preference
         "401":
           description: Not authenticated
+    delete:
+      operationId: deleteMe
+      tags: [tracking]
+      summary: Permanently delete the current account and all of its data
+      description: >
+        Deletes the user's watchlist, watch history, imports, mood-discovery state,
+        safety contributions, reports and feedback, then the sign-in account itself.
+        Not reversible. The administrator account cannot be deleted here.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeleteAccountInput"
+      responses:
+        "200":
+          description: Account deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OkResult"
+        "400":
+          description: Confirmation missing or wrong
+        "401":
+          description: Not authenticated
+        "409":
+          description: The administrator account cannot be deleted
+        "429":
+          description: Too many attempts
+        "502":
+          description: App data was deleted but the sign-in account could not be removed yet; retry
   /me/mood-discovery:
     get:
       operationId: getMyMoodDiscoveryState
@@ -1654,6 +1685,15 @@ components:
       properties:
         preferredRatingRegion:
           $ref: "#/components/schemas/RatingRegion"
+    DeleteAccountInput:
+      type: object
+      required: [confirm]
+      additionalProperties: false
+      properties:
+        confirm:
+          type: string
+          enum: [DELETE]
+          description: Must be the literal string DELETE.
     UserPreferencesUpdate:
       type: object
       required: [preferredRatingRegion]
