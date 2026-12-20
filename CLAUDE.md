@@ -100,7 +100,7 @@ Each API process logs one aggregate `rate_limit_cleanup` event per scheduled bat
 - A CLI module imported by server code must gate its main routine on direct-entry identity **and** CLI filename; the bundler gives inlined modules the bundle's `import.meta.url` (see `bundled-cli-entry-guards`).
 - Admin multi-mode list endpoints: make sure a new mode bypasses earlier generic early returns, and assert mode-specific response fields in tests.
 - Unclassified rating corrections only re-route the provider's own value to a region; never edit provider label/score. Dismiss if it cannot be mapped.
-- Search (`GET /api/titles`) writes the raw query to `analytics_events`; treat that as collected personal data (privacy policy, retention).
+- Search (`GET /api/titles`) writes the search text to `analytics_events`; treat that as collected personal data (privacy policy, retention). The text is whitespace-normalized and capped at 100 characters (`MAX_SEARCH_TEXT_LENGTH`, 400 above that; the web and mobile inputs set `maxLength={100}`). The route is rate-limited at 120 requests/minute per user or IP (`titlesSearchRateLimit`). Rows written before the cap are not trimmed, and there is still no automatic expiry. Any new limiter must also be added to the `rateLimiters` mock in `safety.mobile.test.ts`.
 
 **Mobile**
 - Personal query cache keys must carry the account identity (pending-auth, guest, and each user are separate scopes); capture the initiating account in mutation context and skip invalidation if it changed.

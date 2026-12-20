@@ -755,7 +755,7 @@ export const getListTitlesQueryKey = (params?: ListTitlesParams,) => {
     }
 
 
-export const getListTitlesQueryOptions = <TData = Awaited<ReturnType<typeof listTitles>>, TError = ErrorType<unknown>>(params?: ListTitlesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTitles>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getListTitlesQueryOptions = <TData = Awaited<ReturnType<typeof listTitles>>, TError = ErrorType<void>>(params?: ListTitlesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTitles>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -774,14 +774,14 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type ListTitlesQueryResult = NonNullable<Awaited<ReturnType<typeof listTitles>>>
-export type ListTitlesQueryError = ErrorType<unknown>
+export type ListTitlesQueryError = ErrorType<void>
 
 
 /**
  * @summary Browse titles with filters
  */
 
-export function useListTitles<TData = Awaited<ReturnType<typeof listTitles>>, TError = ErrorType<unknown>>(
+export function useListTitles<TData = Awaited<ReturnType<typeof listTitles>>, TError = ErrorType<void>>(
  params?: ListTitlesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTitles>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {

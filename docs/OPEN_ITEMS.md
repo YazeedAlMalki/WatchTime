@@ -35,9 +35,10 @@ Not covered by account deletion (disclosed in the privacy policy): the admin acc
 (deleting it would let the next signup become admin), and anonymous analytics rows
 (they carry no user id, so they cannot be matched to a person).
 
-Known and not fixed: `GET /api/titles` has no rate limit and stores the raw, uncapped
-search text in `analytics_events` (treated as personal data in the policy). Fix within
-the first week after launch.
+Fixed (2026-12-20): `GET /api/titles` is rate-limited (120 requests/minute per user or
+IP) and search text is whitespace-normalized and capped at 100 characters before it is
+stored in `analytics_events`. Still open: analytics rows have no automatic expiry, and
+rows written before the cap are not trimmed. A fresh deployment starts empty.
 
 ## Real catalog data (task 6)
 

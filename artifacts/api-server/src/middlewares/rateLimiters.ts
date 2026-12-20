@@ -11,6 +11,21 @@ function userOrIpKey(req: Request): string {
 }
 
 /**
+ * GET /api/titles — 120 per minute per user (falling back to IP).
+ * Public and queries the catalog with ILIKE, so it needs a bound. Place it after
+ * optionalAuth so signed-in users are not counted by shared IP.
+ */
+export const titlesSearchRateLimit = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 120,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  keyGenerator: userOrIpKey,
+  store: new DrizzleRateLimitStore("titles_search"),
+  message: { error: "Too many catalog requests. Please wait a moment and try again." },
+});
+
+/**
  * POST /api/feedback — 5 per hour per IP
  */
 export const feedbackRateLimit = rateLimit({

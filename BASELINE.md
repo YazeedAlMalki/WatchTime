@@ -136,3 +136,13 @@ Security verdict (ship-check): **SHIP WITH CONDITIONS** — unchanged conditions
   is not shipped in the app. Left alone: overriding it could break Expo; it goes away with an Expo upgrade.
 - `zod-validation-error` (used by the Orval code generator, dev only) now warns about an unmet peer
   (`zod@^3.24.4` vs 4.x); codegen still runs and produces identical output.
+
+## Follow-up: `/api/titles` rate limit and search-text cap (2026-12-20)
+
+- `GET /api/titles`: 120 requests/minute per user or IP; `q` is whitespace-normalized,
+  capped at 100 characters (400 above), and a repeated `q` is a 400. The stored analytics
+  text is the normalized value. Web and mobile search inputs set `maxLength={100}`.
+- New tests: `routes/titles-search-limit.test.ts` (4). OpenAPI updated, `codegen:check` clean.
+- Typecheck clean. API suite: only the baseline failures (21 `seed-real`, 2 `safety.mobile`);
+  the 3 Wikidata tests in `admin.safety-sync` failed once in the full run and pass on rerun
+  (known flaky). Web 139/139. Mobile: the 10 baseline failures, unchanged.

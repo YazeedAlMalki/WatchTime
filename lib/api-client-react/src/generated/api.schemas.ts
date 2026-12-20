@@ -1379,6 +1379,10 @@ export type DevAuthLogin200 = {
 };
 
 export type ListTitlesParams = {
+/**
+ * Search text, at most 100 characters after whitespace is collapsed.
+ * @maxLength 100
+ */
 q?: string;
 type?: ListTitlesType;
 genre?: string;

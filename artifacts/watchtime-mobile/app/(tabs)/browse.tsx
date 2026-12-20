@@ -78,6 +78,7 @@ export default function BrowseScreen() {
             placeholder="Search titles, including alternate names…"
             placeholderTextColor={c.mutedForeground}
             autoCorrect={false}
+            maxLength={100}
             returnKeyType="search"
           />
           {query.length > 0 ? (

@@ -24,6 +24,7 @@ import {
   arrayOverlaps,
 } from "drizzle-orm";
 import { optionalAuth } from "../middlewares/auth";
+import { titlesSearchRateLimit } from "../middlewares/rateLimiters";
 import { toTitleJson, toEpisodeJson } from "../lib/serialize";
 
 const router: IRouter = Router();
@@ -57,8 +58,23 @@ async function userStates(userId: string | undefined, titleIds: number[]) {
   return { inWatchlist, watched };
 }
 
-router.get("/titles", optionalAuth, async (req, res) => {
-  const { q, type, genre, sort } = req.query as Record<string, string>;
+/** Longest search text accepted (and therefore the longest that can be stored). */
+export const MAX_SEARCH_TEXT_LENGTH = 100;
+
+router.get("/titles", optionalAuth, titlesSearchRateLimit, async (req, res) => {
+  // A repeated ?q=a&q=b arrives as an array; reject it rather than guess.
+  if (req.query.q !== undefined && typeof req.query.q !== "string") {
+    return res.status(400).json({ error: "q must be a single text value" });
+  }
+  const rawQuery = typeof req.query.q === "string" ? req.query.q : undefined;
+  // Whitespace is collapsed so "  a   b " and "a b" are one search.
+  const q = rawQuery?.replace(/\s+/g, " ").trim() || undefined;
+  if (q && q.length > MAX_SEARCH_TEXT_LENGTH) {
+    return res
+      .status(400)
+      .json({ error: `Search text is limited to ${MAX_SEARCH_TEXT_LENGTH} characters` });
+  }
+  const { type, genre, sort } = req.query as Record<string, string>;
   const limit = Math.min(parseInt(String(req.query.limit ?? "60"), 10) || 60, 100);
   const offset = parseInt(String(req.query.offset ?? "0"), 10) || 0;
 

@@ -35,7 +35,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Usage counts that are not linked to your account.</strong> When anyone searches the catalog or
-            opens a title or its safety information, we record the event type, the search text or title name, and
+            opens a title or its safety information, we record the event type, the search text (shortened to 100 characters) or title name, and
             the time. These records do not contain your account ID, email or IP address.
           </li>
           <li>

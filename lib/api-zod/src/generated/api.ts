@@ -231,8 +231,12 @@ export const UpdateMyMoodDiscoveryStateResponse = zod.object({
 /**
  * @summary Browse titles with filters
  */
+export const listTitlesQueryQMax = 100;
+
+
+
 export const ListTitlesQueryParams = zod.object({
-  "q": zod.coerce.string().optional(),
+  "q": zod.coerce.string().max(listTitlesQueryQMax).optional().describe('Search text, at most 100 characters after whitespace is collapsed.'),
   "type": zod.enum(['movie', 'tv', 'anime', 'documentary']).optional(),
   "genre": zod.coerce.string().optional(),
   "sort": zod.enum(['popular', 'newest', 'name']).optional(),

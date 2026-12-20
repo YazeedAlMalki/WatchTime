@@ -187,7 +187,8 @@ paths:
       parameters:
         - name: q
           in: query
-          schema: { type: string }
+          description: Search text, at most 100 characters after whitespace is collapsed.
+          schema: { type: string, maxLength: 100 }
         - name: type
           in: query
           schema: { type: string, enum: [movie, tv, anime, documentary] }
@@ -212,6 +213,10 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Title"
+        "400":
+          description: Search text too long, or repeated
+        "429":
+          description: Too many requests (120 per minute per user or IP)
   /titles/trending:
     get:
       operationId: getTrendingTitles
