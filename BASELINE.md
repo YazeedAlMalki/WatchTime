@@ -123,3 +123,16 @@ A regression found and fixed on the way: adding the account-deletion rate limite
 baseline failures.
 
 Security verdict (ship-check): **SHIP WITH CONDITIONS** — unchanged conditions, see the final report.
+
+### Follow-up: typecheck errors and zod (2026-12-20)
+
+- The 2 `catalog-refresh.test.ts` type errors are fixed (`runCatalogSync`'s `items` parameter is
+  optional because of its default; the test now falls back to `[]`). `pnpm run typecheck` is clean.
+- zod upgraded 3.25.76 → 4.6.7 through the workspace catalog (`pnpm-workspace.yaml`). The generated
+  validators already imported `zod/v4`, so no code changes were needed. `codegen:check`, typecheck,
+  web (139/139) and a production web/API build pass; API tests are back to exactly the 23 baseline
+  failures; mobile unchanged (10 baseline failures).
+- `pnpm audit` still lists zod 3.25.76, but only inside Expo's CLI (`@expo/cli`), a build tool that
+  is not shipped in the app. Left alone: overriding it could break Expo; it goes away with an Expo upgrade.
+- `zod-validation-error` (used by the Orval code generator, dev only) now warns about an unmet peer
+  (`zod@^3.24.4` vs 4.x); codegen still runs and produces identical output.

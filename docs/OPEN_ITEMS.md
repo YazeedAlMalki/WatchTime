@@ -17,7 +17,7 @@ list from Replit and hand it back.
 
 ## Known failures that predate this work (see BASELINE.md)
 
-- API typecheck: 2 errors in `catalog-refresh.test.ts` (`'selected' is possibly 'undefined'`).
+- ~~API typecheck: 2 errors in `catalog-refresh.test.ts`~~ — fixed 2026-12-20.
 - API tests: 21 failures in `seed-real.test.ts`, 2 in `safety.mobile.test.ts`.
 - Mobile jest: 10 failures across `public-browsing-auth-unavailable`,
   `title-recent-activity`, `watchlist-account-switch-mutations`.
