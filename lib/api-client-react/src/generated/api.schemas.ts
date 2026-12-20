@@ -223,6 +223,21 @@ export interface UserPreferences {
   preferredRatingRegion: RatingRegion;
 }
 
+/**
+ * Must be the literal string DELETE.
+ */
+export type DeleteAccountInputConfirm = typeof DeleteAccountInputConfirm[keyof typeof DeleteAccountInputConfirm];
+
+
+export const DeleteAccountInputConfirm = {
+  DELETE: 'DELETE',
+} as const;
+
+export interface DeleteAccountInput {
+  /** Must be the literal string DELETE. */
+  confirm: DeleteAccountInputConfirm;
+}
+
 export interface UserPreferencesUpdate {
   preferredRatingRegion: RatingRegion;
 }
@@ -585,6 +600,8 @@ export const ContributionModerationStatus = {
 
 export interface ContributionModeration {
   status: ContributionModerationStatus;
+  /** true stops the contributor from submitting further safety contributions; false lifts an earlier block; omit to leave the block unchanged. */
+  blockContributor?: boolean;
 }
 
 export type SafetyReportInputReason = typeof SafetyReportInputReason[keyof typeof SafetyReportInputReason];
@@ -596,6 +613,7 @@ export const SafetyReportInputReason = {
   outdated_info: 'outdated_info',
   broken_source: 'broken_source',
   incorrect_episode: 'incorrect_episode',
+  objectionable_content: 'objectionable_content',
   other: 'other',
 } as const;
 

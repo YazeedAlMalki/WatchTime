@@ -8,6 +8,7 @@ import {
   genericJsonTemplate,
   sources,
 } from "./import-utils";
+import { APP_NAME } from "@workspace/app-config";
 
 type ImportUploadProps = {
   source: ImportSource;
@@ -96,7 +97,7 @@ export function ImportUpload({
             <li><span className="font-semibold text-foreground">Tracked shows</span> and a main watchlist when they are in the export.</li>
             <li><span className="font-semibold text-foreground">Not imported:</span> ratings, reviews, comments, social graphs, tags, and custom lists.</li>
           </ul>
-          <p className="mt-5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">WatchTime does not connect to source accounts or promise support for ZIP files, full proprietary archives, or undocumented export formats.</p>
+          <p className="mt-5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">{APP_NAME} does not connect to source accounts or promise support for ZIP files, full proprietary archives, or undocumented export formats.</p>
         </aside>
       </section>
 

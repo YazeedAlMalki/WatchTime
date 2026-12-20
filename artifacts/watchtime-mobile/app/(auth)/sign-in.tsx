@@ -11,13 +11,14 @@ import * as WebBrowser from 'expo-web-browser';
 import * as AuthSession from 'expo-auth-session';
 import { useAuth, useSignIn, useSSO } from '@clerk/expo';
 import { Link, Redirect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
-import { Feather } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DevAuthForm } from '@/components/DevAuthForm';
 import { isDevelopmentAuthEnabled } from '@workspace/dev-auth';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { useColors } from '@/hooks/useColors';
 import colors from '@/constants/colors';
+import { APP_NAME } from "@workspace/app-config";
 
 const isDevelopmentBuild = isDevelopmentAuthEnabled(
   __DEV__ ? 'development' : 'production',
@@ -54,6 +55,8 @@ function ClerkSignInScreen() {
   const [password, setPassword] = useState('');
   const [googleError, setGoogleError] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
+  const [appleError, setAppleError] = useState(false);
+  const [appleBusy, setAppleBusy] = useState(false);
 
   const navigateAfterSignIn = useCallback(
     ({ session, decorateUrl }: any) => {
@@ -78,34 +81,50 @@ function ClerkSignInScreen() {
     }
   };
 
+  const runOAuth = useCallback(
+    async (
+      strategy: 'oauth_google' | 'oauth_apple',
+      setBusy: (v: boolean) => void,
+      setError: (v: boolean) => void,
+    ) => {
+      setError(false);
+      setBusy(true);
+      try {
+        const { createdSessionId, setActive } = await startSSOFlow({
+          strategy,
+          redirectUrl: AuthSession.makeRedirectUri(),
+        });
+        if (createdSessionId && setActive) {
+          await setActive({
+            session: createdSessionId,
+            navigate: async ({ session }: any) => {
+              if (session?.currentTask) return;
+              const dest = (returnTo as string | undefined) ?? '/';
+              router.replace(dest as Href);
+            },
+          });
+        } else {
+          setError(true);
+        }
+      } catch (err) {
+        console.error(JSON.stringify(err, null, 2));
+        setError(true);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [startSSOFlow, router, returnTo],
+  );
+
   const handleGoogle = useCallback(async () => {
     if (googleBusy) return;
-    setGoogleError(false);
-    setGoogleBusy(true);
-    try {
-      const { createdSessionId, setActive } = await startSSOFlow({
-        strategy: 'oauth_google',
-        redirectUrl: AuthSession.makeRedirectUri(),
-      });
-      if (createdSessionId && setActive) {
-        await setActive({
-          session: createdSessionId,
-          navigate: async ({ session }: any) => {
-            if (session?.currentTask) return;
-            const dest = (returnTo as string | undefined) ?? '/';
-            router.replace(dest as Href);
-          },
-        });
-      } else {
-        setGoogleError(true);
-      }
-    } catch (err) {
-      console.error(JSON.stringify(err, null, 2));
-      setGoogleError(true);
-    } finally {
-      setGoogleBusy(false);
-    }
-  }, [startSSOFlow, router, returnTo, googleBusy]);
+    await runOAuth('oauth_google', setGoogleBusy, setGoogleError);
+  }, [googleBusy, runOAuth]);
+
+  const handleApple = useCallback(async () => {
+    if (appleBusy) return;
+    await runOAuth('oauth_apple', setAppleBusy, setAppleError);
+  }, [appleBusy, runOAuth]);
 
   if (isSignedIn) return <Redirect href="/" />;
 
@@ -207,6 +226,39 @@ function ClerkSignInScreen() {
         </View>
 
         <Pressable
+          testID="apple-sign-in-button"
+          accessibilityRole="button"
+          accessibilityLabel="Continue with Apple"
+          onPress={handleApple}
+          disabled={appleBusy}
+          style={({ pressed }) => [
+            styles.button,
+            {
+              backgroundColor: c.foreground,
+              flexDirection: 'row',
+              gap: 10,
+              marginBottom: 12,
+              opacity: appleBusy ? 0.5 : pressed ? 0.8 : 1,
+            },
+          ]}
+        >
+          <Ionicons name="logo-apple" size={20} color={c.background} />
+          <Text style={{ color: c.background, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+            {appleBusy ? 'Connecting to Apple…' : 'Continue with Apple'}
+          </Text>
+        </Pressable>
+        {appleError ? (
+          <Text
+            testID="apple-sign-in-error"
+            accessibilityRole="alert"
+            accessibilityLiveRegion="assertive"
+            style={{ color: c.destructive, fontSize: 13, marginBottom: 12 }}
+          >
+            Apple sign-in couldn't be completed. Please try again.
+          </Text>
+        ) : null}
+
+        <Pressable
           testID="google-sign-in-button"
           onPress={handleGoogle}
           disabled={googleBusy}
@@ -240,7 +292,7 @@ function ClerkSignInScreen() {
 
         <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 24 }}>
           <Text style={{ color: c.mutedForeground, fontFamily: 'Inter_400Regular' }}>
-            New to WatchTime?{' '}
+            New to {APP_NAME}?{' '}
           </Text>
           <Link href={returnTo ? { pathname: '/(auth)/sign-up', params: { returnTo } } : '/(auth)/sign-up'}>
             <Text style={{ color: c.primary, fontFamily: 'Inter_600SemiBold' }}>Sign up</Text>

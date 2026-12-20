@@ -26,8 +26,7 @@ beforeAll(async () => {
   // Synthetic, nonfunctional keys; never use workspace credentials in tests.
   vi.stubEnv("NODE_ENV", "production");
   vi.stubEnv("LOG_LEVEL", "silent");
-  vi.stubEnv("REPLIT_DOMAINS", "watchtime.example.com");
-  vi.stubEnv("APP_HOST", "");
+  vi.stubEnv("APP_HOST", "watchtime.example.com");
   vi.stubEnv("CUSTOM_DOMAIN", "");
   vi.stubEnv("CLERK_PUBLISHABLE_KEY",
     `pk_test_${Buffer.from("example.clerk.accounts.dev$").toString("base64")}`);

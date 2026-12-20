@@ -40,6 +40,7 @@ import colors from '@/constants/colors';
 import { markStartup } from '@/lib/startup-metrics';
 import { startHomeStartup } from '@/lib/home-startup';
 import { EvidenceText, LayoutEvidence } from '@/components/layout-evidence';
+import { APP_NAME } from "@workspace/app-config";
 
 function UpNextCard({ show }: { show: TrackedShow }) {
   const c = useColors();
@@ -424,7 +425,7 @@ function SignedOutHome({
           Track your shows.
         </EvidenceText>
         <Text style={{ color: c.mutedForeground, fontSize: 15, fontFamily: 'Inter_400Regular', marginTop: 6 }}>
-          Episode-level tracking, watchlists and content safety info — sign in to sync with your WatchTime account.
+          Episode-level tracking, watchlists and content safety info — sign in to sync with your {APP_NAME} account.
         </Text>
         <Pressable
           testID="landing-sign-in"

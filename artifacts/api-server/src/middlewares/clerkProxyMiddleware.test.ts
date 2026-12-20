@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { getClerkProxyHost } from './clerkProxyMiddleware';
 
 const ORIGINAL_ENV = {
-  REPLIT_DOMAINS: process.env.REPLIT_DOMAINS,
   APP_HOST: process.env.APP_HOST,
   CUSTOM_DOMAIN: process.env.CUSTOM_DOMAIN,
 };
@@ -16,12 +15,12 @@ afterEach(() => {
 
 describe('getClerkProxyHost', () => {
   it('accepts a forwarded host only when server configuration allows it', () => {
-    process.env.REPLIT_DOMAINS = 'watchtime.replit.app,shows.example.com';
+    process.env.APP_HOST = 'app.example.com,shows.example.com';
 
     expect(
       getClerkProxyHost({
         headers: {
-          host: 'watchtime.replit.app',
+          host: 'app.example.com',
           'x-forwarded-host': 'shows.example.com',
         },
       }),
@@ -29,20 +28,20 @@ describe('getClerkProxyHost', () => {
   });
 
   it('falls back to an allowlisted Host header when x-forwarded-host is spoofed', () => {
-    process.env.REPLIT_DOMAINS = 'watchtime.replit.app';
+    process.env.APP_HOST = 'app.example.com';
 
     expect(
       getClerkProxyHost({
         headers: {
-          host: 'watchtime.replit.app',
+          host: 'app.example.com',
           'x-forwarded-host': 'attacker.example',
         },
       }),
-    ).toBe('watchtime.replit.app');
+    ).toBe('app.example.com');
   });
 
   it('rejects the request when neither supplied host is allowlisted', () => {
-    process.env.REPLIT_DOMAINS = 'watchtime.replit.app';
+    process.env.APP_HOST = 'app.example.com';
 
     expect(
       getClerkProxyHost({

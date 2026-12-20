@@ -12,9 +12,6 @@
     "validate:web-tests": "node scripts/validate-web-test-setup.mjs && pnpm --filter @workspace/watchtime test"
   },
   "private": true,
-  "dependencies": {
-    "@replit/connectors-sdk": "^0.4.1"
-  },
   "devDependencies": {
     "prettier": "^3.9.6",
     "typescript": "~5.9.3"

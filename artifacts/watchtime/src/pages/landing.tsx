@@ -4,6 +4,8 @@ import { useGetTrendingTitles } from "@workspace/api-client-react";
 import { PosterCard } from "@/components/ui/poster-card";
 import { Button } from "@/components/ui/button";
 import { Popcorn, ShieldCheck, TrendingUp, Search, Check } from "lucide-react";
+import { APP_NAME } from "@workspace/app-config";
+import { LegalLinks } from "@/pages/legal/legal-layout";
 
 export default function LandingPage() {
   const { data: trendingTitles, isLoading } = useGetTrendingTitles({ limit: 10 });
@@ -30,7 +32,7 @@ export default function LandingPage() {
               </span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
-              WatchTime helps you track every show, movie, anime, and documentary you watch — and know, before pressing play, whether it's safe for your family.
+              {APP_NAME} helps you track every show, movie, anime, and documentary you watch — and know, before pressing play, whether it's safe for your family.
             </p>
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
               <Link href="/sign-up" className="w-full sm:w-auto">
@@ -137,11 +139,12 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 sm:px-8 text-center flex flex-col items-center gap-6">
           <div className="flex items-center gap-2">
             <Popcorn className="w-6 h-6 text-primary" />
-            <span className="font-display font-bold text-xl text-foreground">WatchTime</span>
+            <span className="font-display font-bold text-xl text-foreground">{APP_NAME}</span>
           </div>
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} WatchTime. Built for viewers.
+            © {new Date().getFullYear()} {APP_NAME}. Built for viewers.
           </p>
+          <LegalLinks className="text-sm" />
         </div>
       </footer>
     </div>

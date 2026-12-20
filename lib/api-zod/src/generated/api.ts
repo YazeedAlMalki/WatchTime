@@ -71,6 +71,19 @@ export const UpdateMeResponse = zod.object({
 
 
 /**
+ * Deletes the user's watchlist, watch history, imports, mood-discovery state, safety contributions, reports and feedback, then the sign-in account itself. Not reversible. The administrator account cannot be deleted here.
+ * @summary Permanently delete the current account and all of its data
+ */
+export const DeleteMeBody = zod.object({
+  "confirm": zod.enum(['DELETE']).describe('Must be the literal string DELETE.')
+})
+
+export const DeleteMeResponse = zod.object({
+  "ok": zod.boolean()
+})
+
+
+/**
  * @summary Current user's saved mood discovery state
  */
 export const getMyMoodDiscoveryStateResponseStateSavedItemMax = 120;
@@ -468,7 +481,7 @@ export const CreateSafetyReportParams = zod.object({
 })
 
 export const CreateSafetyReportBody = zod.object({
-  "reason": zod.enum(['wrong_title', 'incorrect_info', 'outdated_info', 'broken_source', 'incorrect_episode', 'other']),
+  "reason": zod.enum(['wrong_title', 'incorrect_info', 'outdated_info', 'broken_source', 'incorrect_episode', 'objectionable_content', 'other']),
   "sourceName": zod.string().nullish(),
   "details": zod.string().nullish()
 })
@@ -1148,7 +1161,8 @@ export const UpdateAdminContributionParams = zod.object({
 })
 
 export const UpdateAdminContributionBody = zod.object({
-  "status": zod.enum(['pending', 'approved', 'rejected', 'flagged'])
+  "status": zod.enum(['pending', 'approved', 'rejected', 'flagged']),
+  "blockContributor": zod.boolean().optional().describe('true stops the contributor from submitting further safety contributions; false lifts an earlier block; omit to leave the block unchanged.')
 })
 
 export const UpdateAdminContributionResponse = zod.object({

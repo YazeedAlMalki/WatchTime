@@ -9,4 +9,6 @@ import type { ContributionModerationStatus } from './contributionModerationStatu
 
 export interface ContributionModeration {
   status: ContributionModerationStatus;
+  /** true stops the contributor from submitting further safety contributions; false lifts an earlier block; omit to leave the block unchanged. */
+  blockContributor?: boolean;
 }

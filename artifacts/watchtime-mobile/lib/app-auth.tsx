@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 import { useAuth as useClerkAuth } from '@clerk/expo';
 import { isDevelopmentAuthEnabled } from '@workspace/dev-auth';
 import { clearDevDemoSession, getDevDemoToken } from '@/lib/dev-demo-session';
+import { APP_NAME } from "@workspace/app-config";
 
 const demoEnabled = isDevelopmentAuthEnabled(
   typeof __DEV__ !== 'undefined' && __DEV__ ? 'development' : 'production',
@@ -110,6 +111,6 @@ export function useAppAuth(): AppAuth {
 export function showSignInUnavailableMessage() {
   Alert.alert(
     'Sign-in unavailable',
-    "WatchTime couldn't start its sign-in service. Check your connection and try again.",
+    `${APP_NAME} couldn't start its sign-in service. Check your connection and try again.`,
   );
 }

@@ -35,6 +35,7 @@ import {
 } from "@workspace/db";
 import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
+import { APP_NAME, APP_WEBSITE_URL } from "@workspace/app-config";
 
 export type CatalogType = "movie" | "tv" | "anime" | "documentary";
 export type AliasSource = {
@@ -70,7 +71,7 @@ export type SourceItem = {
   wikiPage?: string;
 };
 
-const UA = "WatchTime/1.0 (real catalog synchronizer; https://watchtime.example)";
+const UA = `${APP_NAME}/1.0 (real catalog synchronizer; ${APP_WEBSITE_URL})`;
 const RETRIES = 3;
 // Catalog writes compete with title reads on the same database. Keep one
 // writer at a time so a refresh cannot starve the API while it is running.
@@ -699,7 +700,11 @@ async function ingestShow(item: SourceItem, show: any) {
 
 async function ingestMovie(item: SourceItem, wiki: any) {
   const overview = wiki.extract ?? null;
-  const posterUrl = wiki.originalimage?.source ?? wiki.thumbnail?.source ?? null;
+  // Wikipedia film posters are non-free files uploaded to en.wikipedia.org under
+  // "fair use" for that site's articles only; they may not be reused or hotlinked
+  // here. Store no image until a movie artwork source with suitable terms is chosen
+  // (see docs/OPEN_ITEMS.md). Existing values are preserved by mergeTitle.
+  const posterUrl: string | null = null;
   await db.transaction(async (tx) => {
     const titleId = await findTitle(tx, item, null, item.imdbId!);
     const values = {

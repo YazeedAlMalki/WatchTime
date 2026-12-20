@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { APP_NAME } from "@workspace/app-config";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -46,7 +47,7 @@ export function Navbar() {
               <Popcorn className="w-5 h-5" />
             </div>
             <span className="font-display font-bold text-xl tracking-tight text-foreground">
-              WatchTime
+              {APP_NAME}
             </span>
           </Link>
 
@@ -159,7 +160,7 @@ export function Navbar() {
                         <Popcorn className="w-5 h-5" />
                       </div>
                       <span className="font-display font-bold text-xl tracking-tight text-foreground">
-                        WatchTime
+                        {APP_NAME}
                       </span>
                     </Link>
                   </div>

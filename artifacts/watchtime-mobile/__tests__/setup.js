@@ -10,3 +10,9 @@ console.error = (...args) => {
   }
   originalError(...args);
 };
+
+// Native storage is not available under jest; use the library's in-memory mock.
+// Individual tests can still override it with their own jest.mock().
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);

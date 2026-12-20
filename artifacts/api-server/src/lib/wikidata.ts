@@ -12,6 +12,7 @@ import {
   applySafetyClassificationCorrections,
   recoverLegacySafetyClassificationCorrection,
 } from "./safety-classification-corrections";
+import { APP_NAME } from "@workspace/app-config";
 
 /**
  * Wikidata's public SPARQL endpoint is deliberately used without credentials.
@@ -268,7 +269,7 @@ export function createWikidataClient(options: WikidataClientOptions = {}) {
             method: "GET",
             headers: {
               Accept: "application/sparql-results+json, application/json",
-              "User-Agent": "WatchTime Wikidata sync",
+              "User-Agent": `${APP_NAME} Wikidata sync`,
             },
             signal: controller.signal,
           });

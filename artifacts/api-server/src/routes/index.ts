@@ -8,6 +8,7 @@ import importsRouter from "./imports";
 import devAuthRouter from "./dev-auth";
 import startupDiagnosticsRouter from "./startup-diagnostics";
 import moodDiscoveryRouter from "./mood-discovery";
+import accountRouter from "./account";
 
 const router: IRouter = Router();
 
@@ -19,6 +20,7 @@ router.use(safetyRouter);
 router.use(miscRouter);
 router.use(importsRouter);
 router.use(moodDiscoveryRouter);
+router.use(accountRouter);
 router.use("/admin", adminRouter);
 
 export default router;

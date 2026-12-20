@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1
+#
+# WatchTime website: static Vite build served by nginx, with /api proxied to
+# the API server. Host-agnostic.
+#
+#   docker build -f Dockerfile.web \
+#     --build-arg VITE_CLERK_PUBLISHABLE_KEY=pk_live_... \
+#     -t watchtime-web .
+#   docker run -p 8081:80 -e API_UPSTREAM=http://api:8080 watchtime-web
+#
+# VITE_* values are public (compiled into the JavaScript bundle). Never pass a
+# secret as a build arg.
+
+ARG NODE_VERSION=24
+
+FROM node:${NODE_VERSION}-slim AS build
+RUN npm install -g pnpm@10.28.0
+WORKDIR /app
+COPY . .
+RUN pnpm install --frozen-lockfile --filter "@workspace/watchtime..."
+ARG VITE_CLERK_PUBLISHABLE_KEY
+ARG VITE_CLERK_PROXY_URL=
+ENV VITE_CLERK_PUBLISHABLE_KEY=$VITE_CLERK_PUBLISHABLE_KEY \
+    VITE_CLERK_PROXY_URL=$VITE_CLERK_PROXY_URL \
+    NODE_ENV=production
+RUN test -n "$VITE_CLERK_PUBLISHABLE_KEY" || (echo "Set --build-arg VITE_CLERK_PUBLISHABLE_KEY" >&2; exit 1)
+RUN pnpm --filter @workspace/watchtime run build
+
+FROM nginx:1.27-alpine
+COPY deploy/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /app/artifacts/watchtime/dist/public /usr/share/nginx/html
+ENV API_UPSTREAM=http://api:8080
+EXPOSE 80

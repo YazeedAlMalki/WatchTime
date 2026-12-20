@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "WatchTime Mobile",
+    "name": "WatchTime",
     "slug": "watchtime-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -21,12 +21,7 @@
       "favicon": "./assets/images/icon.png"
     },
     "plugins": [
-      [
-        "expo-router",
-        {
-          "origin": "https://replit.com/"
-        }
-      ],
+      "expo-router",
       "expo-font",
       "expo-web-browser",
       [

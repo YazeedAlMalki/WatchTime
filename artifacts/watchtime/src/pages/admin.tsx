@@ -108,6 +108,7 @@ import {
 } from "lucide-react";
 
 import { useToast } from "@/hooks/use-toast";
+import { APP_NAME } from "@workspace/app-config";
 
 const ALIAS_REFRESH_RECOVERY_TIMEOUT_MS = 30_000;
 const MODERATION_QUEUE_PAGE_SIZE = 50;
@@ -307,7 +308,7 @@ export default function AdminPage() {
             Admin Portal
           </h1>
           <p className="text-muted-foreground font-medium">
-            WatchTime Management Console
+            {APP_NAME} Management Console
           </p>
         </div>
       </header>
@@ -672,16 +673,20 @@ export function ModerationTab() {
   const visibleContributions = contributions?.slice(0, MODERATION_QUEUE_PAGE_SIZE) ?? [];
   const updateContribution = useUpdateAdminContribution();
 
-  const mod = (contributionId: number, status: string) =>
+  const mod = (contributionId: number, status: string, blockContributor?: boolean) =>
     updateContribution.mutate(
-      { contributionId, data: { status: status as any } },
+      { contributionId, data: { status: status as any, ...(blockContributor ? { blockContributor } : {}) } },
       {
         onSuccess: () => {
           qc.invalidateQueries({
             queryKey: getListAdminContributionsQueryKey(),
           });
           qc.invalidateQueries({ queryKey: getGetAdminDashboardQueryKey() });
-          toast({ title: `Contribution ${status}` });
+          toast({
+            title: blockContributor
+              ? "Contribution rejected and contributor blocked"
+              : `Contribution ${status}`,
+          });
         },
         onError: () =>
           toast({ title: "Action failed", variant: "destructive" }),
@@ -808,6 +813,15 @@ export function ModerationTab() {
                     disabled={updateContribution.isPending}
                   >
                     <ThumbsDown className="w-3.5 h-3.5 mr-1" /> Reject
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="rounded-xl text-red-600 border-red-200 hover:bg-red-50 dark:hover:bg-red-950/20"
+                    onClick={() => mod(c.id, "rejected", true)}
+                    disabled={updateContribution.isPending}
+                  >
+                    Reject &amp; block contributor
                   </Button>
                   {c.status !== "flagged" && (
                     <Button

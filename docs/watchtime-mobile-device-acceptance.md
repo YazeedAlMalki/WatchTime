@@ -1,20 +1,19 @@
 # WatchTime mobile device acceptance
 
-Use this checklist to separate Replit's managed Expo sign-in from WatchTime app behavior.
+Use this checklist to test the mobile app on a physical iOS or Android device.
 
 ## Before testing the app
 
-- In the mobile workflow log, confirm the line says
-  `[WatchTime preview] Replit-managed Expo CLI session: READY`.
-- Open **Preview on your phone** and follow any managed sign-in steps it shows.
-- When WatchTime opens in Expo Go, its development-only **Phone preview checks**
-  panel should report both **Expo Go: Ready** and **Expo CLI: Ready**.
+- From `artifacts/watchtime-mobile`, set `EXPO_PUBLIC_DOMAIN` (API host, no
+  scheme) and `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` in a local `.env` file, then
+  run `pnpm dev` and open the project in Expo Go (or a development build).
+- When WatchTime opens, its development-only **Phone preview checks** panel
+  should report **Expo Go: Ready**.
 
 ## Reproduce splash failures in Expo Go
 
 The development-only **Phone preview checks** panel includes two one-shot
-failure checks. From **Preview on your phone**, open WatchTime in Expo Go and
-tap **Test setup failure** or **Test cleanup failure**. WatchTime saves that
+failure checks. Open WatchTime in Expo Go and tap **Test setup failure** or **Test cleanup failure**. WatchTime saves that
 choice locally and restarts; no source-code edits or workflow changes are
 needed.
 
@@ -27,7 +26,7 @@ needed.
   return to an unforced startup. These controls are absent from production
   builds.
 - The cleanup test can leave the native splash visible. Close Expo Go from the
-  phone's app switcher, then reopen WatchTime from **Preview on your phone**;
+  phone's app switcher, then reopen WatchTime from the Expo Go project list;
   the one-shot choice has already been consumed, so startup is unforced.
 
 ## Check fallback fonts in development
@@ -47,29 +46,13 @@ ignore the opt-in, even if it is set.
 This switch is testing support, not evidence that fallback text fits. Record
 layout results separately on physical iOS and Android devices.
 
-## If sign-in blocks the preview
-
-Treat an Expo Go sign-in prompt, a missing managed session, or an Expo CLI
-session status other than **READY** as a **Replit platform blocker**. Do not
-record it as a WatchTime app failure.
-
-1. Refresh the Replit workspace so its managed Expo session can be renewed.
-2. Restart the WatchTime mobile workflow.
-3. Reopen **Preview on your phone** and follow its managed sign-in steps if
-   they are shown.
-4. If the steps are absent or the CLI status remains unavailable, record the
-   device run as **Blocked: Replit managed Expo sign-in** and stop acceptance.
-
-Never use a Replit password as an Expo password, sign in to an Expo account
-manually, or run Expo/EAS login commands as a workaround.
-
 ## Classify the result
 
-- **Pass:** WatchTime opens in Expo Go, both preview checks show ready, and the
-  acceptance scenarios complete on the physical device.
-- **Blocked — Replit platform:** Expo Go or the managed Expo CLI session cannot
-  sign in before WatchTime opens. Capture the workflow status and stop; this is
-  not evidence of an app defect.
-- **WatchTime app failure:** Expo Go opened WatchTime and the app then shows a
-  reproducible crash, broken screen, or failed app behavior. Record the device,
-  route, and visible error separately from Expo sign-in status.
+- **Pass:** WatchTime opens on the device, the preview check shows ready, and
+  the acceptance scenarios complete.
+- **Blocked — tooling:** Expo Go or the Expo CLI cannot start or connect (for
+  example no network route between phone and computer). Record it and stop; it
+  is not evidence of an app defect.
+- **WatchTime app failure:** WatchTime opened and then shows a reproducible
+  crash, broken screen, or failed app behavior. Record the device, route, and
+  visible error.

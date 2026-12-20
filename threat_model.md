@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-WatchTime is a TV Time-style tracking application for movies, TV shows, anime, and documentaries. Built with React + Vite (frontend), Express (API server), Drizzle ORM + PostgreSQL (data layer), and Clerk for authentication. Users can browse catalog, track watch history, contribute content-safety information, and submit reports. Deployed on Replit (not currently deployed; dev instance).
+WatchTime is a TV Time-style tracking application for movies, TV shows, anime, and documentaries. Built with React + Vite (frontend), Express (API server), Drizzle ORM + PostgreSQL (data layer), and Clerk for authentication. Users can browse catalog, track watch history, contribute content-safety information, and submit reports. Host-agnostic container deployment (hosting provider not yet chosen; not currently deployed).
 
 ## Assets
 
@@ -16,7 +16,7 @@ WatchTime is a TV Time-style tracking application for movies, TV shows, anime, a
 
 - **Browser → API (`/api/*`)** — all HTTP requests from unauthenticated or authenticated users. Clerk JWTs are validated server-side by `requireAuth`/`requireAdmin` middleware. Client is fully untrusted.
 - **API → PostgreSQL** — Drizzle ORM with parameterized queries throughout. SQL injection surface is minimal.
-- **API → Clerk Frontend API (proxy)** — `POST /api/__clerk` proxies Clerk Frontend API requests. The canonical hostname is derived from `x-forwarded-host`/`Host` headers, which are trusted without an allowlist.
+- **API → Clerk Frontend API (proxy)** — `POST /api/__clerk` proxies Clerk Frontend API requests. Request hostnames are only used to select one of the operator-configured hosts (`APP_HOST`/`CUSTOM_DOMAIN`).
 - **Public boundary** — `/api/titles`, `/api/safety`, `/api/stats/public` are accessible without authentication. Tracking and contribution endpoints require auth.
 - **User / Admin boundary** — `requireAdmin` middleware checks `isAdmin` field provisioned at first-user JIT creation. Admin routes live under `/api/admin`.
 
@@ -35,7 +35,7 @@ WatchTime is a TV Time-style tracking application for movies, TV shows, anime, a
 
 Authentication uses Clerk JWTs validated by `@clerk/express`. The first registered user is JIT-promoted to admin via a database partial-unique-index guard. Concurrent first-signup races are handled. No token forgery concern beyond Clerk's security.
 
-The Clerk proxy middleware (`/api/__clerk`) constructs a `Clerk-Proxy-Url` header from the incoming `x-forwarded-host` value without an allowlist, which could be spoofed if Replit's load balancer does not strip or normalize the header.
+The Clerk proxy middleware (`/api/__clerk`) builds its `Clerk-Proxy-Url` header only from hostnames in the `APP_HOST`/`CUSTOM_DOMAIN` allowlist; spoofed `x-forwarded-host` values are ignored.
 
 ### Tampering
 

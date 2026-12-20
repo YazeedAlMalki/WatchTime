@@ -50,6 +50,7 @@ import {
 } from '@workspace/api-client-react';
 import { ErrorState, Loading, PosterCard, SectionHeader } from '@/components/ui';
 import { useColors } from '@/hooks/useColors';
+import { useHideCommunitySafety } from '@/lib/safety-preferences';
 import colors from '@/constants/colors';
 import { EvidenceText, LayoutEvidence } from '@/components/layout-evidence';
 
@@ -60,6 +61,7 @@ const REPORT_REASONS = [
   { value: 'outdated_info', label: 'Outdated information' },
   { value: 'broken_source', label: 'Broken source link' },
   { value: 'incorrect_episode', label: 'Wrong episode level' },
+  { value: 'objectionable_content', label: 'Offensive or abusive content' },
   { value: 'other', label: 'Other' },
 ] as const;
 
@@ -158,18 +160,25 @@ function SafetyReportModal({
   visible,
   onClose,
   titleId,
+  initialSource,
 }: {
   visible: boolean;
   onClose: () => void;
   titleId: number;
+  initialSource?: string;
 }) {
   const c = useColors();
   const queryClient = useQueryClient();
   const [reason, setReason] = useState<(typeof REPORT_REASONS)[number]['value'] | ''>('');
-  const [source, setSource] = useState('');
+  const [source, setSource] = useState(initialSource ?? '');
   const [details, setDetails] = useState('');
 
   const createReport = useCreateSafetyReport();
+
+  // A report started from a specific source card is pre-filled with that source.
+  React.useEffect(() => {
+    if (visible) setSource(initialSource ?? '');
+  }, [visible, initialSource]);
 
   const reset = () => {
     setReason('');
@@ -447,7 +456,7 @@ function severityColor(
   }
 }
 
-function SafetySourceCard({ source }: { source: SafetySource }) {
+function SafetySourceCard({ source, onReport }: { source: SafetySource; onReport?: (sourceName: string) => void }) {
   const c = useColors();
 
   if (source.status === 'provider_unavailable') {
@@ -520,6 +529,20 @@ function SafetySourceCard({ source }: { source: SafetySource }) {
           </Text>
         </Pressable>
       ) : null}
+      {source.isCommunity && onReport ? (
+        <Pressable
+          testID="report-community-source"
+          accessibilityRole="button"
+          accessibilityLabel={`Report content from ${source.sourceName}`}
+          onPress={() => onReport(source.sourceName)}
+          style={{ marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 6 }}
+        >
+          <Feather name="flag" size={12} color={c.mutedForeground} />
+          <Text style={{ color: c.mutedForeground, fontSize: 12, fontFamily: 'Inter_500Medium' }}>
+            Report this content
+          </Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -541,9 +564,12 @@ function SafetySection({
   const router = useRouter();
   const safety = useGetTitleSafety({ titleId });
   const [showReport, setShowReport] = useState(false);
+  const [reportSource, setReportSource] = useState<string | undefined>(undefined);
   const [showContribute, setShowContribute] = useState(false);
+  const [hideCommunity] = useHideCommunitySafety();
 
-  const handleReportPress = () => {
+  const openReport = (sourceName?: string) => {
+    setReportSource(sourceName);
     if (!isSignedIn) {
       if (isAuthAvailable === false) {
         showSignInUnavailableMessage();
@@ -554,6 +580,7 @@ function SafetySection({
     }
     setShowReport(true);
   };
+  const handleReportPress = () => openReport();
 
   if (safety.isLoading) return (
     <View>
@@ -712,14 +739,25 @@ function SafetySection({
         ))}
       </View>
 
-      {info.sources.map((source) => (
-        <SafetySourceCard key={source.sourceName} source={source} />
-      ))}
+      {info.sources
+        .filter((source) => !(hideCommunity && source.isCommunity))
+        .map((source) => (
+          <SafetySourceCard key={source.sourceName} source={source} onReport={openReport} />
+        ))}
+      {hideCommunity && info.sources.some((source) => source.isCommunity) ? (
+        <Text
+          testID="community-hidden-note"
+          style={{ color: c.mutedForeground, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 8 }}
+        >
+          Community-contributed notes are hidden. You can change this in Profile.
+        </Text>
+      ) : null}
 
       <SafetyReportModal
         visible={showReport}
         onClose={() => setShowReport(false)}
         titleId={titleId}
+        initialSource={reportSource}
       />
       <SafetyContributeModal
         visible={showContribute}
@@ -1352,6 +1390,13 @@ export default function TitleDetailScreen() {
           ) : null}
         </>
       ) : null}
+
+      <Text
+        testID="title-credit"
+        style={{ color: c.mutedForeground, fontSize: 11, lineHeight: 16, fontFamily: 'Inter_400Regular', textAlign: 'center', marginTop: 24 }}
+      >
+        Title information from TVmaze and Wikipedia (CC BY-SA 4.0). See About &amp; legal in Profile for credits.
+      </Text>
     </ScrollView>
   );
 }

@@ -14,7 +14,13 @@ import healthRouter from "./routes/health";
 import { logger } from "./lib/logger";
 
 const app: Express = express();
-app.set("trust proxy", 1);
+// Number of reverse proxies in front of the API (load balancer, nginx, ...).
+// Rate limits key on the client IP, so this must match the real topology.
+const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS ?? 1);
+app.set(
+  "trust proxy",
+  Number.isInteger(trustProxyHops) && trustProxyHops >= 0 ? trustProxyHops : 1,
+);
 const standardJson = express.json({ limit: "1mb" });
 const BODY_PARSER_ERROR_TYPES = new Set([
   "charset.unsupported",
@@ -49,16 +55,15 @@ app.use(
   }),
 );
 
-// Allow the Expo mobile app (dev preview runs on a separate expo.* origin;
-// native apps send no Origin header and pass through unaffected).
+// Browser origins allowed to call the API cross-origin, from the
+// CORS_ALLOWED_ORIGINS env var (comma-separated, full origins such as
+// "https://app.example.com"). Native mobile apps send no Origin header and are
+// unaffected. When the website and API share one origin nothing needs listing.
 const allowedOrigins = new Set(
-  [
-    process.env.REPLIT_EXPO_DEV_DOMAIN,
-    process.env.REPLIT_DEV_DOMAIN,
-    ...(process.env.REPLIT_DOMAINS?.split(",") ?? []),
-  ]
-    .filter((d): d is string => Boolean(d))
-    .map((d) => `https://${d.trim()}`),
+  (process.env.CORS_ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
 );
 
 app.use(

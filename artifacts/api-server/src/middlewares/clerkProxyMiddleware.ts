@@ -2,13 +2,13 @@
  * Clerk Frontend API Proxy Middleware
  *
  * Proxies Clerk Frontend API requests through your domain, enabling Clerk
- * authentication on custom domains and .replit.app deployments without
- * requiring CNAME DNS configuration.
+ * authentication on custom domains without requiring CNAME DNS configuration.
  *
- * AUTH CONFIGURATION: To manage users, enable/disable login providers
- * (Google, GitHub, etc.), change app branding, or configure OAuth credentials,
- * use the Auth pane in the workspace toolbar. There is no external Clerk
- * dashboard — all auth configuration is done through the Auth pane.
+ * AUTH CONFIGURATION: manage users, login providers, branding and OAuth
+ * credentials in the Clerk dashboard (https://dashboard.clerk.com).
+ *
+ * Public hostnames come from the APP_HOST and CUSTOM_DOMAIN env vars (each may
+ * be a comma-separated list). Request headers only ever select one of them.
  *
  * IMPORTANT:
  * - Only active in production (Clerk proxying doesn't work for dev instances)
@@ -46,9 +46,8 @@ function normalizeHost(value: string | undefined): string | undefined {
 function allowedClerkProxyHosts(): Set<string> {
   return new Set(
     [
-      ...(process.env.REPLIT_DOMAINS?.split(',') ?? []),
-      process.env.APP_HOST,
-      process.env.CUSTOM_DOMAIN,
+      ...(process.env.APP_HOST?.split(',') ?? []),
+      ...(process.env.CUSTOM_DOMAIN?.split(',') ?? []),
     ]
       .map(normalizeHost)
       .filter((host): host is string => Boolean(host)),

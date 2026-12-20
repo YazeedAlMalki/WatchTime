@@ -26,6 +26,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Loading, PosterCard } from '@/components/ui';
 import { useColors } from '@/hooks/useColors';
 import colors from '@/constants/colors';
+import { APP_NAME } from "@workspace/app-config";
 
 const PAGE_SIZE = 24;
 
@@ -69,7 +70,7 @@ export default function WatchlistScreen() {
         <EmptyState
           icon="bookmark"
           title="Sign in to use your watchlist"
-          subtitle="Your watchlist syncs with your WatchTime account on the web."
+          subtitle={`Your watchlist syncs with your ${APP_NAME} account on the web.`}
         />
         <Pressable
           testID="watchlist-sign-in"
