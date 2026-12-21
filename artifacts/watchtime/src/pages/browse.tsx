@@ -3,7 +3,7 @@ import { useListTitles, ListTitlesType, ListTitlesSort } from "@workspace/api-cl
 import { PosterCard } from "@/components/ui/poster-card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search } from "lucide-react";
+import { Search, AlertCircle } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -30,7 +30,7 @@ export default function BrowsePage() {
   const [sort, setSort] = useState<ListTitlesSort>("popular");
   const [page, setPage] = useState(0);
 
-  const { data: titles, isLoading, isSuccess } = useListTitles({
+  const { data: titles, isLoading, isSuccess, isError, error, refetch } = useListTitles({
     q: debouncedSearch || undefined,
     type: type !== "all" ? type : undefined,
     sort,
@@ -108,6 +108,24 @@ export default function BrowsePage() {
             <div key={i} className="aspect-[2/3] rounded-xl bg-secondary/30 animate-pulse" />
           ))}
         </div>
+      ) : isError ? (
+        <div
+          role="alert"
+          className="flex flex-col items-center justify-center py-20 text-center text-muted-foreground"
+        >
+          <AlertCircle className="w-12 h-12 mb-4 opacity-30" />
+          <h3 className="text-xl font-display font-medium text-foreground">
+            Couldn't load titles
+          </h3>
+          <p>
+            {(error as { status?: number } | null)?.status === 429
+              ? "Too many requests. Please wait a moment and try again."
+              : "Something went wrong. Check your connection and try again."}
+          </p>
+          <Button variant="outline" className="mt-4 rounded-full" onClick={() => refetch()}>
+            Try again
+          </Button>
+        </div>
       ) : visibleTitles?.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center text-muted-foreground">
           <Search className="w-12 h-12 mb-4 opacity-20" />
@@ -121,7 +139,7 @@ export default function BrowsePage() {
           ))}
         </div>
       )}
-      {!isLoading && (page > 0 || hasNextPage) ? (
+      {!isLoading && !isError && (page > 0 || hasNextPage) ? (
         <Pagination>
           <PaginationContent>
             <PaginationItem>
